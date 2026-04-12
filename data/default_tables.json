@@ -1,0 +1,62 @@
+{
+  "employees": {
+    "columns": [
+      "emp_id",
+      "emp_name",
+      "salary",
+      "dept_id"
+    ],
+    "rows": [
+      {
+        "emp_id": 101,
+        "emp_name": "Rahul",
+        "salary": 60000,
+        "dept_id": 1
+      },
+      {
+        "emp_id": 102,
+        "emp_name": "Anjali",
+        "salary": 55000,
+        "dept_id": 2
+      },
+      {
+        "emp_id": 103,
+        "emp_name": "Priya",
+        "salary": 70000,
+        "dept_id": 1
+      },
+      {
+        "emp_id": 104,
+        "emp_name": "Amit",
+        "salary": 45000,
+        "dept_id": 3
+      },
+      {
+        "emp_id": 105,
+        "emp_name": "Neha",
+        "salary": 80000,
+        "dept_id": 1
+      }
+    ]
+  },
+  "departments": {
+    "columns": [
+      "dept_id",
+      "dept_name"
+    ],
+    "rows": [
+      {
+        "dept_id": 1,
+        "dept_name": "IT"
+      },
+      {
+        "dept_id": 2,
+        "dept_name": "HR"
+      },
+      {
+        "dept_id": 3,
+        "dept_name": "Finance"
+      }
+    ]
+  }
+}

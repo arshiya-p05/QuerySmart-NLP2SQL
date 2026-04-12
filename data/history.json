@@ -1,0 +1,2037 @@
+{
+  "0": [
+    {
+      "question": "show all dept_name from dept",
+      "sql": "SELECT dept_name FROM departments",
+      "explanation": "This query retrieves all department names from the departments table, displaying the names of all departments present in the dataset.",
+      "timestamp": "2026-03-03T11:37:14.624Z",
+      "type": "default"
+    },
+    {
+      "question": "show all emp names",
+      "sql": "SELECT emp_name FROM employees",
+      "explanation": "This query retrieves a list of all employee names from the employees table by selecting the emp_name column.",
+      "timestamp": "2026-03-03T11:37:25.559Z",
+      "type": "default"
+    },
+    {
+      "question": "show all emp no",
+      "sql": "SELECT emp_id FROM employees",
+      "explanation": "This query retrieves all employee IDs from the employees table, effectively showing all employee numbers.",
+      "timestamp": "2026-03-03T11:37:34.580Z",
+      "type": "default"
+    },
+    {
+      "question": "show all names",
+      "sql": "SELECT Name FROM gntw",
+      "explanation": "This SQL query selects all the names from the `gntw` table. The `SELECT` statement is used to choose the columns we want to retrieve, and in this case, we only want the `Name` column. The `FROM` clause specifies the table from which to retrieve the data, which is `gntw`. The query will return a list of all the names present in the `gntw` table.",
+      "timestamp": "2026-03-03T11:38:22.083Z",
+      "type": "uploaded"
+    },
+    {
+      "question": "count no of names",
+      "sql": "SELECT COUNT(`Name`) AS total_names FROM gntw",
+      "explanation": "This query counts the total number of names in the `gntw` table. The `COUNT` function is used to count the number of rows in the `Name` column. The result is given an alias `total_names` for clarity. The query returns a single column `total_names` with the total count of names in the table.",
+      "timestamp": "2026-03-03T11:38:33.349Z",
+      "type": "uploaded"
+    },
+    {
+      "question": "show all names where _EMPTY_1 = yes",
+      "sql": "SELECT Name FROM gntw WHERE __EMPTY_1 = 'yes'",
+      "explanation": "This SQL query selects the `Name` column from the `gntw` table where the value in the `__EMPTY_1` column is 'yes'. The query will return a list of names that match this condition, effectively showing all names where `_EMPTY_1` equals 'yes'. The results will be displayed in a table with a single column named `Name`.",
+      "timestamp": "2026-03-03T11:39:20.412Z",
+      "type": "uploaded"
+    },
+    {
+      "question": "show all names where remarks = in progress",
+      "sql": "SELECT Name FROM gntw WHERE Remarks = 'In Progress'",
+      "explanation": "This SQL query selects the `Name` column from the `gntw` table where the `Remarks` column is equal to 'In Progress'. The query will return a list of names that have a remark of 'In Progress', allowing us to identify the individuals or entities that are currently in progress. The results will only include the `Name` column, as specified in the SELECT statement.",
+      "timestamp": "2026-03-03T11:39:39.810Z",
+      "type": "uploaded"
+    }
+  ],
+  "1": [
+    {
+      "question": "show",
+      "sql": "SELECT * \nFROM products \nJOIN pdts \nON products.`Product ID` = pdts.`Product ID`",
+      "explanation": "This SQL query is designed to retrieve all columns (`*`) from both the `products` and `pdts` tables where the `Product ID` matches in both tables. \n\n1. `SELECT *`: This selects all columns from the tables specified in the query.\n2. `FROM products`: This specifies the first table to retrieve data from, which is the `products` table.\n3. `JOIN pdts`: This joins the `pdts` table with the `products` table based on a common column.\n4. `ON products.`Product ID` = pdts.`Product ID``: This specifies the condition for the join, which is that the `Product ID` must be the same in both tables.\n\nThe result will be a combined table showing all information about each product, including product name, stock levels, units sold, and cost prices, for all products that have a matching `Product ID` in both tables. \n\nNote: Since the question does not specify which columns to show, the query uses `SELECT *` to display all available columns from both tables.",
+      "timestamp": "2026-03-02T13:03:15.063Z",
+      "type": "uploaded"
+    },
+    {
+      "question": "display sample\n",
+      "sql": "SELECT * FROM sample",
+      "explanation": "This SQL query is designed to retrieve all columns (`*`) from the `sample` table. The `SELECT *` statement is used when we want to display all the columns of a table. Since the question asks to \"display sample\", it implies that we need to show all the data available in the `sample` table. The query will return all rows and columns from the `sample` table, providing a complete view of the data it contains.",
+      "timestamp": "2026-03-02T13:03:28.261Z",
+      "type": "uploaded"
+    },
+    {
+      "question": "display sample\nwhose days required is less than 9",
+      "sql": "SELECT * FROM sample WHERE `Days Required` < 9",
+      "explanation": "This SQL query selects all columns (`*`) from the `sample` table where the `Days Required` is less than 9. The comparison operator used is `<`, which means \"less than\" and excludes the value 9. The query will return all rows from the `sample` table where the number of days required is 8 or fewer. The results will include all columns from the `sample` table, such as `Project Name`, `Task Name`, `Assigned to`, `Start Date`, `Days Required`, `End Date`, and `Progress`.",
+      "timestamp": "2026-03-02T13:04:05.411Z",
+      "type": "uploaded"
+    },
+    {
+      "question": "display sample\nwhose days required is less than 20",
+      "sql": "SELECT * FROM sample WHERE `Days Required` < 20",
+      "explanation": "This SQL query selects all columns (`*`) from the `sample` table where the `Days Required` is less than 20. The comparison operator used is `<`, which excludes the value 20 and returns all rows where `Days Required` is 19, 18, 17, and so on. The query will return all columns for the projects that require fewer than 20 days to complete.",
+      "timestamp": "2026-03-02T13:04:13.178Z",
+      "type": "uploaded"
+    }
+  ],
+  "3": [
+    {
+      "question": "show all emp names",
+      "sql": "SELECT emp_name FROM employees",
+      "explanation": "This query retrieves a list of all employee names from the employees table, returning only the emp_name column.",
+      "timestamp": "2026-03-03T12:00:10.269Z",
+      "type": "default"
+    },
+    {
+      "question": "show all emp names with their respective dept names",
+      "sql": "SELECT e.emp_name, d.dept_name FROM employees e JOIN departments d ON e.dept_id = d.dept_id",
+      "explanation": "This query joins the employees table with the departments table on the dept_id column to retrieve the employee names along with their respective department names. The JOIN operation allows us to combine rows from both tables where the join condition (e.dept_id = d.dept_id) is met, enabling us to access columns from both tables in a single query.",
+      "timestamp": "2026-03-03T12:00:24.345Z",
+      "type": "default"
+    },
+    {
+      "sql": "INSERT INTO departments (dept_id, dept_name) VALUES (5, 'Engineer')",
+      "queryType": "INSERT",
+      "allowed": true,
+      "timestamp": "2026-03-05T11:40:16.824Z",
+      "type": "default-execute"
+    },
+    {
+      "question": "show dept",
+      "sql": "SELECT DISTINCT dept_id FROM employees",
+      "explanation": "This query retrieves a list of unique department IDs from the employees table, which represents the different departments present in the dataset. \n\nNote: Since the user asked to \"show dept\" without specifying any particular department details, we are assuming they want to see the list of department IDs. If they wanted department names, we would need to join the employees table with the departments table. \n\nAlternative query to show department names:\nSQL:\nSELECT DISTINCT T2.dept_name FROM employees AS T1 INNER JOIN departments AS T2 ON T1.dept_id = T2.dept_id\n\nExplanation:\nThis query joins the employees table with the departments table on the department ID and retrieves a list of unique department names.",
+      "timestamp": "2026-03-05T11:40:57.508Z",
+      "type": "default"
+    },
+    {
+      "question": "show all dept names",
+      "sql": "SELECT dept_name FROM departments",
+      "explanation": "This query retrieves all department names from the departments table, returning a list of unique department names is not guaranteed as the query does not use DISTINCT, however, it will return all the department names present in the table.",
+      "timestamp": "2026-03-05T11:41:25.023Z",
+      "type": "default"
+    },
+    {
+      "sql": "INSERT INTO departments (dept_id, dept_name) VALUES (5, 'Engineer')",
+      "queryType": "INSERT",
+      "allowed": true,
+      "timestamp": "2026-03-05T11:42:24.992Z",
+      "type": "default-execute"
+    },
+    {
+      "question": "show all product ids\n",
+      "sql": "SELECT `Product ID` FROM pdts",
+      "explanation": "This query selects all `Product ID` columns from the `pdts` table. The result will be a list of all product IDs available in the table. The query does not filter or sort the results, it simply retrieves all product IDs. The output will contain a single column named `Product ID` with all the product IDs as rows.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-05T11:44:00.131Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "INSERT INTO departments (dept_id, dept_name) VALUES (5, 'Engineer')",
+      "queryType": "INSERT",
+      "allowed": true,
+      "timestamp": "2026-03-05T11:46:07.613Z",
+      "type": "default-execute"
+    },
+    {
+      "sql": "INSERT INTO departments (dept_id, dept_name) VALUES (5, 'Engineer')",
+      "queryType": "INSERT",
+      "allowed": true,
+      "timestamp": "2026-03-05T11:46:20.484Z",
+      "type": "default-execute"
+    },
+    {
+      "sql": "INSERT INTO departments (dept_id, dept_name) VALUES (4, 'Engineer')",
+      "queryType": "INSERT",
+      "allowed": true,
+      "timestamp": "2026-03-05T11:47:02.589Z",
+      "type": "default-execute"
+    },
+    {
+      "sql": "UPDATE departments SET dept_name = 'Engineer' WHERE dept_id = 1",
+      "queryType": "UPDATE",
+      "allowed": true,
+      "timestamp": "2026-03-05T11:50:37.069Z",
+      "type": "default-execute"
+    },
+    {
+      "sql": "INSERT INTO departments (dept_id, dept_name) VALUES (5, 'Is')",
+      "queryType": "INSERT",
+      "allowed": true,
+      "timestamp": "2026-03-05T11:52:33.559Z",
+      "type": "default-execute"
+    },
+    {
+      "sql": "INSERT INTO departments (dept_id, dept_name) VALUES (5, 'Engineer')",
+      "queryType": "INSERT",
+      "allowed": true,
+      "timestamp": "2026-03-05T11:52:59.295Z",
+      "type": "default-execute"
+    },
+    {
+      "sql": "UPDATE departments SET dept_name = 'Engineer' WHERE dept_id = 1",
+      "queryType": "UPDATE",
+      "allowed": true,
+      "timestamp": "2026-03-05T11:58:36.722Z",
+      "type": "default-execute"
+    },
+    {
+      "sql": "INSERT INTO departments (dept_id, dept_name) VALUES (5, 'Engineer')",
+      "queryType": "INSERT",
+      "allowed": true,
+      "timestamp": "2026-03-05T11:59:33.893Z",
+      "type": "default-execute"
+    },
+    {
+      "sql": "INSERT INTO departments (dept_id, dept_name) VALUES (5, 'Engineer')",
+      "queryType": "INSERT",
+      "allowed": true,
+      "timestamp": "2026-03-05T17:56:56.019Z",
+      "type": "default-execute"
+    },
+    {
+      "question": "show all product IDs",
+      "sql": "SELECT `Product ID` FROM pdts",
+      "explanation": "This query selects all `Product ID` columns from the `pdts` table. The result will be a list of all product IDs available in the table. Since we are only selecting the `Product ID` column, the output will only contain this column. The query does not apply any filters or conditions, so all product IDs will be included in the result.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-05T17:57:10.166Z",
+      "type": "uploaded"
+    },
+    {
+      "question": "show all product Ids",
+      "sql": "SELECT `Product ID` FROM pdts",
+      "explanation": "This query selects all `Product ID` columns from the `pdts` table. The result will be a list of all product IDs available in the table. Since the question asks for \"all product IDs\", we only select the `Product ID` column to get the desired output. The query does not require any filtering or joining with other tables, as the required information is available in the `pdts` table itself.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-05T17:58:12.642Z",
+      "type": "uploaded"
+    },
+    {
+      "question": "show all product Ids",
+      "sql": "SELECT `Product ID` FROM pdts",
+      "explanation": "This query selects all `Product ID` columns from the `pdts` table, returning a list of all product IDs in the database. The `SELECT` statement is used to specify the column we want to retrieve, and the `FROM` clause specifies the table where the data is stored. Since we only want to retrieve the `Product ID` column, we explicitly specify it in the `SELECT` statement. The result will be a table with a single column containing all the product IDs.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-05T18:03:47.680Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "INSERT INTO departments (dept_id, dept_name) VALUES (5, 'Engineer')",
+      "queryType": "INSERT",
+      "allowed": true,
+      "timestamp": "2026-03-05T18:07:58.388Z",
+      "type": "default-execute"
+    },
+    {
+      "question": "Find products with hand-in-stock less than 40",
+      "sql": "SELECT * FROM products WHERE `Hand-In-Stock` < 40",
+      "explanation": "This SQL query selects all columns (`*`) from the `products` table where the `Hand-In-Stock` is less than 40. The comparison operator used is `<`, which means \"less than\" and excludes the value 40. The results will include all products with a `Hand-In-Stock` of 39, 38, 37, and so on, but will not include products with a `Hand-In-Stock` of 40 or more. The query will return all columns for the matching products, including `Product ID`, `Product Name`, `Opening Stock`, `Purchase/Stock in`, `Number of Units Sold`, and `Hand-In-Stock`.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T07:49:46.978Z",
+      "type": "uploaded"
+    },
+    {
+      "question": "Find products with hand-in-stock less than 40",
+      "sql": "SELECT * FROM products WHERE `Hand-In-Stock` < 40",
+      "explanation": "This SQL query selects all columns (`*`) from the `products` table where the `Hand-In-Stock` is less than 40. The comparison operator used is `<`, which means \"less than\" and excludes the value 40. The results will include all products with a hand-in-stock of 39, 38, 37, and so on, but will not include products with a hand-in-stock of 40 or more. The output will display all columns from the `products` table for the selected products.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T07:50:40.526Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "INSERT INTO departments (dept_id, dept_name) VALUES (5, 'Engineer')",
+      "queryType": "INSERT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:47:27.316Z",
+      "type": "default-execute"
+    },
+    {
+      "sql": "INSERT INTO products (`Product ID`, `Product Name`, `Opening \r\nStock`, `Purchase/\r\nStock in`, `Number of \r\nUnits Sold`, `Hand-In-\r\nStock`) VALUES (110, 'glass', 10, 12, 34, 23)",
+      "queryType": "INSERT",
+      "allowed": true,
+      "timestamp": "2026-03-12T14:12:11.695Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "all the product details",
+      "sql": "SELECT * FROM products",
+      "explanation": "This SQL query selects all columns (`*`) from the `products` table, which means it will return all the product details. The `SELECT *` statement is used to retrieve all columns from a table, and the `FROM products` clause specifies the table from which to retrieve the data. As a result, this query will return all the rows from the `products` table, with each row containing all the available columns, including `Product ID`, `Product Name`, `Opening Stock`, `Purchase/Stock in`, `Number of Units Sold`, and `Hand-In-Stock`. The output will display all these columns for each product.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-12T14:22:11.409Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-12T14:22:11.464Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "sql": "INSERT INTO departments (dept_id, dept_name) VALUES (200, 'Vinuthna')",
+      "queryType": "INSERT",
+      "allowed": true,
+      "timestamp": "2026-03-12T14:24:56.630Z",
+      "type": "default-execute"
+    },
+    {
+      "sql": "DELETE FROM departments WHERE dept_name = 'As'",
+      "queryType": "DELETE",
+      "allowed": true,
+      "timestamp": "2026-03-12T14:25:58.886Z",
+      "type": "default-execute"
+    },
+    {
+      "sql": "DELETE FROM departments WHERE dept_name = 'Vinuthna'",
+      "queryType": "DELETE",
+      "allowed": true,
+      "timestamp": "2026-03-12T14:26:07.622Z",
+      "type": "default-execute"
+    },
+    {
+      "question": "to the employee table with the name of Vinod Khanna and employee ID as 200 department id as 2",
+      "sql": "SELECT * FROM employees WHERE emp_name = 'Vinod Khanna' AND emp_id = 200 AND dept_id = 2",
+      "explanation": "This query retrieves all columns for the employee record where the employee name is 'Vinod Khanna', the employee ID is 200, and the department ID is 2, effectively filtering the employees table to find the specific employee that matches these conditions.",
+      "timestamp": "2026-03-12T15:22:00.060Z",
+      "type": "default"
+    },
+    {
+      "question": "show products",
+      "sql": "SELECT * FROM products",
+      "explanation": "This SQL query selects all columns (`*`) from the `products` table. The `SELECT *` statement is used to retrieve all columns from the table, without specifying individual column names. This query will return all rows from the `products` table, with all available columns, including `Product ID`, `Product Name`, `Opening Stock`, `Purchase/Stock in`, `Number of Units Sold`, and `Hand-In-Stock`. The results will be displayed in a table format, with each row representing a product and each column representing a product attribute.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-12T15:32:25.538Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-12T15:32:25.561Z",
+      "type": "uploaded-execute"
+    }
+  ],
+  "4": [
+    {
+      "question": "Find products with hand-in-stock less than 40.",
+      "sql": "SELECT * FROM products WHERE `Hand-In-Stock` < 40",
+      "explanation": "This SQL query selects all columns (`*`) from the `products` table where the `Hand-In-Stock` is less than 40. The results will include all product information for products that have fewer than 40 units in stock. The comparison operator used is `<`, which excludes the value 40, meaning that products with exactly 40 units in stock will not be included in the results. The query will return a table with all columns from the `products` table for the products that meet the specified condition.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T07:53:18.490Z",
+      "type": "uploaded"
+    },
+    {
+      "question": "Find products with hand-in-stock less than 40.",
+      "sql": "SELECT * FROM products WHERE `Hand-In-Stock` < 40",
+      "explanation": "This query finds all products from the `products` table where the `Hand-In-Stock` is less than 40. The results will include all columns (`Product ID`, `Product Name`, `Opening Stock`, `Purchase/Stock in`, `Number of Units Sold`, `Hand-In-Stock`) for the products that meet this condition. The comparison operator `<` is used to exclude the value 40, so the results will include products with 39, 38, 37, and so on, units in stock, but not 40 or more.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T07:53:55.873Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products WHERE `Hand-In-Stock` < 40",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T07:53:55.901Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show cost price per unit for all products.",
+      "sql": "SELECT `Product Name`, `Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID`",
+      "explanation": "This SQL query joins the `products` table with the `pdts` table on the `Product ID` column. It then selects the `Product Name` from the `products` table and the `Cost Price Per Unit (USD)` from the `pdts` table. The result is a table that shows the cost price per unit for all products, along with their corresponding product names. This allows for easy identification of the cost price per unit for each product.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T07:55:38.345Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT `Product Name`, `Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T07:55:38.354Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Display total cost price of each product.",
+      "sql": "SELECT products.`Product ID`, products.`Product Name`, pdts.`Cost Price Total (USD)` AS total_cost_price FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID`",
+      "explanation": "1. The query starts by selecting the columns we want to display: `Product ID` and `Product Name` from the `products` table, and `Cost Price Total (USD)` from the `pdts` table.\n2. We join the `products` table with the `pdts` table on the `Product ID` column, which is common to both tables. This allows us to link each product with its corresponding cost price information.\n3. The `JOIN` clause combines rows from both tables where the join condition (`Product ID`) is met.\n4. The results will include the `Product ID`, `Product Name`, and `total_cost_price` for each product, effectively displaying the total cost price of each product.\n5. The `AS total_cost_price` alias is used to provide a meaningful name to the `Cost Price Total (USD)` column in the output.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T07:56:28.643Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.`Product ID`, products.`Product Name`, pdts.`Cost Price Total (USD)` AS total_cost_price FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T07:56:28.651Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "List products with cost price per unit greater than 500.",
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Per Unit (USD)` > 500",
+      "explanation": "1. The query starts by selecting all columns (`*`) from the `products` table. This is because the question asks for \"products\", implying that we want to see all information about these products.\n2. We then join the `products` table with the `pdts` table on the `Product ID` column. This is necessary because the `Cost Price Per Unit (USD)` column, which we need to filter on, is located in the `pdts` table.\n3. The `WHERE` clause filters the results to only include products where the `Cost Price Per Unit (USD)` is greater than 500. This directly addresses the question's requirement.\n4. The results will include all columns from the `products` table for the products that meet the specified condition, providing a comprehensive view of these products.\n\nThis query will return a list of products where the cost price per unit exceeds $500, along with all relevant details about these products from the `products` table.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T07:57:23.584Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Per Unit (USD)` > 500",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T07:57:23.591Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show all products",
+      "sql": "SELECT * FROM products",
+      "explanation": "This query selects all columns (`*`) from the `products` table, effectively retrieving all products. The result will be a table containing all columns (`Product ID`, `Product Name`, `Opening Stock`, `Purchase/Stock in`, `Number of Units Sold`, `Hand-In-Stock`) for every product in the database.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T07:58:39.776Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T07:58:39.790Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Display product names and their current stock.",
+      "sql": "SELECT `Product Name`, `Hand-In-Stock` FROM products",
+      "explanation": "This query selects the `Product Name` and `Hand-In-Stock` columns from the `products` table. The `Product Name` column contains the names of the products, and the `Hand-In-Stock` column contains the current stock levels of each product. By selecting these two columns, the query returns a list of product names along with their corresponding current stock levels. The results will include all products in the `products` table, with their names and current stock levels displayed in two columns.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T07:58:54.605Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT `Product Name`, `Hand-In-Stock` FROM products",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T07:58:54.617Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show products whose name starts with \"S\".\n",
+      "sql": "SELECT * FROM products WHERE `Product Name` LIKE 'S%'",
+      "explanation": "This SQL query selects all columns (`*`) from the `products` table where the `Product Name` starts with the letter 'S'. The `LIKE` operator is used with the wildcard character `%` to match any characters after the 'S'. This means that the query will return all products whose names begin with 'S', regardless of the length of the name or the characters that follow the 'S'. The results will include all columns from the `products` table for the matching products.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T07:59:09.249Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products WHERE `Product Name` LIKE 'S%'",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T07:59:09.261Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Display products with purchase stock greater than opening stock.\n",
+      "sql": "SELECT * FROM products WHERE `Purchase/Stock in` > `Opening Stock`",
+      "explanation": "This SQL query selects all columns (`*`) from the `products` table where the `Purchase/Stock in` is greater than the `Opening Stock`. The comparison operator used is `>`, which means \"greater than\" and excludes the value of `Opening Stock`. This query will return all products where the purchase stock is more than the opening stock, providing a list of products with increased stock due to purchases. The results will include all columns from the `products` table for the matching products.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T07:59:24.714Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products WHERE `Purchase/Stock in` > `Opening Stock`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T07:59:24.729Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show cost price per unit for all products.",
+      "sql": "SELECT `Product Name`, `Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID`",
+      "explanation": "This query joins the `products` table with the `pdts` table on the `Product ID` column to retrieve the `Product Name` and `Cost Price Per Unit (USD)` for all products. The result will be a table with two columns: `Product Name` and `Cost Price Per Unit (USD)`, showing the cost price per unit for each product. The JOIN operation ensures that we can access columns from both tables, allowing us to combine product names with their corresponding cost prices.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:03:14.784Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT `Product Name`, `Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:03:14.795Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Display total cost price of each product.\n",
+      "sql": "SELECT products.`Product ID`, products.`Product Name`, pdts.`Cost Price Total (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID`",
+      "explanation": "1. The query starts by selecting the columns we want to display: `Product ID`, `Product Name`, and `Cost Price Total (USD)`.\n2. We are selecting data from two tables: `products` and `pdts`. Since these tables are related through the `Product ID` column, we use an INNER JOIN to combine them.\n3. The JOIN condition `ON products.`Product ID` = pdts.`Product ID`` specifies that we want to match rows where the `Product ID` is the same in both tables.\n4. The result will be a table with the total cost price of each product, along with its ID and name.\n5. This query will return all products, even if they don't have a matching record in the other table, because we are using an INNER JOIN. If there are any products without a match, they will not be included in the results.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:04:27.046Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.`Product ID`, products.`Product Name`, pdts.`Cost Price Total (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:04:27.055Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Display total cost price of each product.\n",
+      "sql": "SELECT `Product ID`, `Cost Price Total (USD)` AS total_cost_price FROM pdts",
+      "explanation": "This SQL query selects the `Product ID` and `Cost Price Total (USD)` columns from the `pdts` table. The `Cost Price Total (USD)` column represents the total cost price of each product. By selecting these two columns, the query returns a table with the product ID and its corresponding total cost price. The results will include all products in the `pdts` table, with each row representing a single product and its total cost price. The `AS total_cost_price` alias is used to provide a meaningful name to the `Cost Price Total (USD)` column in the output.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:05:06.951Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT `Product ID`, `Cost Price Total (USD)` AS total_cost_price FROM pdts",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:05:06.964Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Display total cost price of each product.\n",
+      "sql": "SELECT `Product ID`, `Cost Price Total (USD)` AS total_cost_price FROM pdts",
+      "explanation": "This SQL query selects the `Product ID` and `Cost Price Total (USD)` columns from the `pdts` table. The `Cost Price Total (USD)` column represents the total cost price of each product. By selecting these two columns, the query returns a table with the product ID and its corresponding total cost price. The results will include all products in the `pdts` table, with each row representing a unique product and its total cost price. The `AS total_cost_price` alias is used to provide a meaningful name to the `Cost Price Total (USD)` column in the output.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:05:23.030Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT `Product ID`, `Cost Price Total (USD)` AS total_cost_price FROM pdts",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:05:23.038Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Display total cost price of each product.\n",
+      "sql": "SELECT `Product ID`, `Cost Price Total (USD)` AS total_cost_price FROM pdts",
+      "explanation": "This SQL query selects the `Product ID` and `Cost Price Total (USD)` columns from the `pdts` table. The `Cost Price Total (USD)` column represents the total cost price of each product. By selecting these two columns, the query returns a table with the product ID and its corresponding total cost price. The results will display all products with their respective total cost prices. The `AS total_cost_price` alias is used to provide a meaningful name to the `Cost Price Total (USD)` column in the output.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:05:43.531Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT `Product ID`, `Cost Price Total (USD)` AS total_cost_price FROM pdts",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:05:43.545Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Calculate total inventory value across all products.",
+      "sql": "SELECT SUM(`Cost Price Total (USD)`) AS total_inventory_value FROM pdts",
+      "explanation": "To calculate the total inventory value across all products, we need to sum up the total cost price of each product. The `pdts` table contains the `Cost Price Total (USD)` column, which represents the total cost price of each product. \n\n1. We use the `SUM` aggregation function to calculate the total of the `Cost Price Total (USD)` column.\n2. The `AS total_inventory_value` alias is used to provide a meaningful name to the calculated column.\n3. The query selects data from the `pdts` table, which contains the required information.\n4. The result of the query will be a single row with a single column named `total_inventory_value`, which represents the total inventory value across all products.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:06:59.821Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT SUM(`Cost Price Total (USD)`) AS total_inventory_value FROM pdts",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:06:59.838Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Find the most expensive product based on cost per unit.\n",
+      "sql": "SELECT `Product ID`, `Cost Price Per Unit (USD)` FROM pdts ORDER BY `Cost Price Per Unit (USD)` DESC LIMIT 1",
+      "explanation": "1. The query starts by selecting the columns we are interested in, which are `Product ID` and `Cost Price Per Unit (USD)`.\n2. We are selecting from the `pdts` table, which contains the product information.\n3. To find the most expensive product, we need to sort the products by their cost per unit in descending order. This is achieved by using the `ORDER BY` clause with the `DESC` keyword.\n4. Finally, we use the `LIMIT 1` clause to return only the top result, which is the product with the highest cost per unit.\n5. The result will be a table with two columns: `Product ID` and `Cost Price Per Unit (USD)`, showing the ID and cost per unit of the most expensive product.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:07:37.759Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT `Product ID`, `Cost Price Per Unit (USD)` FROM pdts ORDER BY `Cost Price Per Unit (USD)` DESC LIMIT 1",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:07:37.768Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show cost price per unit for all products.",
+      "sql": "SELECT `Cost Price Per Unit (USD)` FROM pdts",
+      "explanation": "This query selects the `Cost Price Per Unit (USD)` column from the `pdts` table, which contains the cost price per unit for each product. The results will include the cost price per unit for all products in the table. Since we are only selecting one column, the output will only show the `Cost Price Per Unit (USD)` column.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:10:28.975Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT `Cost Price Per Unit (USD)` FROM pdts",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:10:28.988Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Display total cost price of each product",
+      "sql": "SELECT `Product ID`, `Cost Price Total (USD)` AS total_cost_price FROM pdts",
+      "explanation": "This SQL query selects the `Product ID` and `Cost Price Total (USD)` columns from the `pdts` table. The `Cost Price Total (USD)` column represents the total cost price of each product. The query returns a table with two columns: `Product ID` and `total_cost_price`, where `total_cost_price` is an alias for `Cost Price Total (USD)`. This allows for easy identification of the total cost price for each product. The results will display the total cost price for each product in the `pdts` table.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:11:04.435Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT `Product ID`, `Cost Price Total (USD)` AS total_cost_price FROM pdts",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:11:04.442Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Find average cost price per unit.",
+      "sql": "SELECT AVG(`Cost Price Per Unit (USD)`) AS average_cost_price FROM pdts",
+      "explanation": "This SQL query calculates the average cost price per unit of all products in the `pdts` table. \n\n1. `AVG()` is an aggregate function used to calculate the average of a set of values.\n2. `Cost Price Per Unit (USD)` is the column name in the `pdts` table that stores the cost price per unit of each product.\n3. The `AS average_cost_price` part assigns an alias to the calculated average, making it easier to understand the output.\n4. The query returns a single value, which is the average cost price per unit of all products in the table.\n\nWhen executed, this query will return a table with one column (`average_cost_price`) and one row, containing the calculated average cost price per unit.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:15:38.637Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT AVG(`Cost Price Per Unit (USD)`) AS average_cost_price FROM pdts",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:15:38.653Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Find average cost price per unit.",
+      "sql": "SELECT AVG(`Cost Price Per Unit (USD)`) AS average_cost_price FROM pdts",
+      "explanation": "1. The query starts by selecting the `AVG` function to calculate the average of the `Cost Price Per Unit (USD)` column.\n2. The `AVG` function is applied to the `Cost Price Per Unit (USD)` column in the `pdts` table.\n3. The result of the `AVG` function is given an alias `average_cost_price` using the `AS` keyword for better readability.\n4. The query only selects data from the `pdts` table, as the required information is available in this table.\n5. The query does not require any filtering or grouping, so no `WHERE` or `GROUP BY` clauses are used.\n6. The result of the query will be a single value representing the average cost price per unit of all products in the `pdts` table.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:16:45.653Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT AVG(`Cost Price Per Unit (USD)`) AS average_cost_price FROM pdts",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:16:45.664Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Find average cost price per unit.",
+      "sql": "SELECT AVG(`Cost Price Per Unit (USD)`) AS average_cost_price FROM pdts",
+      "explanation": "This SQL query calculates the average cost price per unit of all products in the `pdts` table. Here's a step-by-step breakdown:\n\n1. `SELECT AVG(`Cost Price Per Unit (USD)`)`: This selects the average value of the `Cost Price Per Unit (USD)` column.\n2. `AS average_cost_price`: This assigns an alias to the calculated average, naming it `average_cost_price` for clarity in the output.\n3. `FROM pdts`: This specifies the table from which to retrieve the data, which is the `pdts` table.\n4. The query does not include any filtering conditions (e.g., `WHERE` clause), so it considers all rows in the `pdts` table for the calculation.\n5. The result is a single value representing the average cost price per unit across all products in the table.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:17:28.438Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT AVG(`Cost Price Per Unit (USD)`) AS average_cost_price FROM pdts",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:17:28.454Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Show product having highest total cost price.",
+      "sql": "SELECT * FROM pdts ORDER BY `Cost Price Total (USD)` DESC LIMIT 1",
+      "explanation": "1. The query starts by selecting all columns (`*`) from the `pdts` table.\n2. The `ORDER BY` clause is used to sort the results in descending order (`DESC`) based on the `Cost Price Total (USD)` column. This ensures that the product with the highest total cost price is at the top of the results.\n3. The `LIMIT 1` clause is used to restrict the output to only the top row, which corresponds to the product with the highest total cost price.\n4. The query returns all columns for the product with the highest total cost price, including the `Product ID`, `Cost Price Per Unit (USD)`, and `Cost Price Total (USD)`.\n5. The results will show the product with the highest total cost price, allowing for easy identification of this product.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:19:27.640Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM pdts ORDER BY `Cost Price Total (USD)` DESC LIMIT 1",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:19:27.655Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Show product name along with cost price per unit.",
+      "sql": "SELECT `Product Name`, `Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID`",
+      "explanation": "This SQL query is designed to retrieve the product name and the cost price per unit for each product. Here's a step-by-step breakdown:\n\n1. **SELECT Statement**: The query starts by selecting the columns we want to display in the output. In this case, we are selecting `Product Name` from the `products` table and `Cost Price Per Unit (USD)` from the `pdts` table.\n\n2. **FROM Clause**: We specify the `products` table as the primary table from which to retrieve data.\n\n3. **JOIN Clause**: Since the `Product Name` is in the `products` table and the `Cost Price Per Unit (USD)` is in the `pdts` table, we need to join these two tables based on a common column. The `Product ID` column is common to both tables, so we use it for the join. This allows us to combine rows from both tables where the `Product ID` matches.\n\n4. **Result**: The query will return a table with two columns: `Product Name` and `Cost Price Per Unit (USD)`, showing the name of each product along with its cost price per unit. Every product from the `products` table that has a matching `Product ID` in the `pdts` table will be included in the results.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:27:21.260Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT `Product Name`, `Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:27:21.276Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Display product name, units sold, and cost price per unit.",
+      "sql": "SELECT p.`Product Name`, p.`Number of Units Sold`, pd.`Cost Price Per Unit (USD)` FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "explanation": "This SQL query joins the `products` table and the `pdts` table on the `Product ID` column to retrieve the product name, units sold, and cost price per unit. \n\n1. The `SELECT` statement specifies the columns we want to display: `Product Name`, `Number of Units Sold`, and `Cost Price Per Unit (USD)`.\n2. The `FROM` clause specifies the `products` table as the primary table.\n3. The `JOIN` clause combines rows from the `products` table and the `pdts` table where the `Product ID` is the same in both tables.\n4. The results will include the product name, the number of units sold, and the cost price per unit for each product.\n\nThe output will display three columns: `Product Name`, `Number of Units Sold`, and `Cost Price Per Unit (USD)`, with one row for each product.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:27:38.996Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT p.`Product Name`, p.`Number of Units Sold`, pd.`Cost Price Per Unit (USD)` FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:27:39.005Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "List products with total cost price greater than 50000.",
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 50000",
+      "explanation": "1. The query starts by selecting all columns (`*`) from the `products` table.\n2. It then joins the `pdts` table with the `products` table on the `Product ID` column, which is common to both tables. This allows us to access columns from both tables in the query.\n3. The `WHERE` clause filters the results to include only rows where the `Cost Price Total (USD)` in the `pdts` table is greater than 50000.\n4. The resulting output will include all columns from the `products` table for the products that meet the condition of having a total cost price greater than 50000.\n5. The query does not modify any data and only retrieves the desired information, following the rules for generating SELECT queries.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:27:56.618Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 50000",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:27:56.628Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show products where units sold are more than 15 and cost per unit is above 800.",
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE products.`Number of Units Sold` > 15 AND pdts.`Cost Price Per Unit (USD)` > 800",
+      "explanation": "1. The query starts by selecting all columns from the `products` table and the `Cost Price Per Unit (USD)` column from the `pdts` table. This is because we need to access columns from both tables.\n2. It then joins the `products` table with the `pdts` table on the `Product ID` column, which is common to both tables. This allows us to access data from both tables in a single query.\n3. The `WHERE` clause filters the results to include only rows where the `Number of Units Sold` is greater than 15. This is based on the condition \"units sold are more than 15\".\n4. The `AND` operator is used to add another condition to the filter: the `Cost Price Per Unit (USD)` must be greater than 800. This is based on the condition \"cost per unit is above 800\".\n5. The final result set will include all columns from the `products` table and the `Cost Price Per Unit (USD)` column from the `pdts` table, but only for the products that meet both conditions.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:28:24.452Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE products.`Number of Units Sold` > 15 AND pdts.`Cost Price Per Unit (USD)` > 800",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:28:24.465Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Display product name, hand-in-stock, and total cost price.",
+      "sql": "SELECT p.`Product Name`, p.`Hand-In-Stock`, pd.`Cost Price Total (USD)` FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "explanation": "1. The query starts by selecting the columns we want to display: `Product Name`, `Hand-In-Stock`, and `Cost Price Total (USD)`.\n2. We use the `products` table (aliased as `p`) and the `pdts` table (aliased as `pd`) because the required columns are spread across these two tables.\n3. We join the `products` table with the `pdts` table on the `Product ID` column, which is common to both tables. This allows us to combine the data from both tables based on the product ID.\n4. The result set will include the product name, the current hand-in-stock, and the total cost price for each product, effectively combining the relevant information from both tables.\n5. The query does not include any filtering or sorting conditions, so it will return all products with their respective hand-in-stock and total cost price.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:28:57.132Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT p.`Product Name`, p.`Hand-In-Stock`, pd.`Cost Price Total (USD)` FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:28:57.146Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Display product name, hand-in-stock, and total cost price.",
+      "sql": "SELECT p.`Product Name`, p.`Hand-In-Stock`, pd.`Cost Price Total (USD)` FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "explanation": "1. The query starts by selecting the columns we want to display: `Product Name`, `Hand-In-Stock`, and `Cost Price Total (USD)`.\n2. We use the `products` table (aliased as `p`) for `Product Name` and `Hand-In-Stock`, and the `pdts` table (aliased as `pd`) for `Cost Price Total (USD)`.\n3. Since these columns are from two different tables, we use an INNER JOIN to combine the tables based on the common column `Product ID`.\n4. The JOIN condition `p.`Product ID` = pd.`Product ID`` ensures that we match each product in the `products` table with its corresponding entry in the `pdts` table.\n5. The resulting table will contain the product name, the current hand-in-stock, and the total cost price for each product.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:29:10.935Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT p.`Product Name`, p.`Hand-In-Stock`, pd.`Cost Price Total (USD)` FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:29:10.944Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Find the most expensive product based on cost per unit.",
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Per Unit (USD)` DESC LIMIT 1",
+      "explanation": "1. The query starts by selecting all columns from the `products` table and the `Cost Price Per Unit (USD)` column from the `pdts` table. This is because we want to retrieve information about the most expensive product, including its name and other details.\n2. We join the `products` table with the `pdts` table on the `Product ID` column, which is common to both tables. This allows us to link each product with its corresponding cost price per unit.\n3. The results are then ordered in descending order based on the `Cost Price Per Unit (USD)` column. This means that the product with the highest cost price per unit will be at the top of the list.\n4. Finally, the `LIMIT 1` clause is used to retrieve only the top row from the ordered list, which corresponds to the most expensive product based on its cost price per unit.\n5. The query returns all columns from the `products` table, along with the `Cost Price Per Unit (USD)` column from the `pdts` table, for the most expensive product.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:29:24.034Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Per Unit (USD)` DESC LIMIT 1",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:29:24.045Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show products sorted by total cost price.",
+      "sql": "SELECT products.*, pdts.`Cost Price Total (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Total (USD)` ASC",
+      "explanation": "1. The query starts by selecting all columns from the `products` table and the `Cost Price Total (USD)` column from the `pdts` table. \n2. It then joins the `products` table with the `pdts` table on the `Product ID` column, which is common to both tables.\n3. The results are sorted in ascending order by the `Cost Price Total (USD)` column, which means products with the lowest total cost price will appear first.\n4. The `ASC` keyword is used to specify ascending order, but it is optional since ascending is the default sort order.\n5. The query returns all products, along with their total cost price, sorted from lowest to highest total cost price.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:29:44.649Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.*, pdts.`Cost Price Total (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Total (USD)` ASC",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:29:44.660Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Display products with low stock and high cost price.",
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE products.`Hand-In-Stock` < 30 AND pdts.`Cost Price Per Unit (USD)` > 100",
+      "explanation": "1. The query joins the `products` and `pdts` tables on the `Product ID` column to access both product information and cost price data.\n2. It selects all columns from the `products` table (`products.*`) and the `Cost Price Per Unit (USD)` column from the `pdts` table.\n3. The `WHERE` clause filters the results to include only products with low stock (`Hand-In-Stock` less than 30) and high cost price (`Cost Price Per Unit (USD)` greater than 100).\n4. The query returns a list of products that meet these conditions, including their product names, stock levels, and cost prices.\n5. The results will show all columns from the `products` table, along with the `Cost Price Per Unit (USD)` column from the `pdts` table, for the products with low stock and high cost price.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:30:01.247Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE products.`Hand-In-Stock` < 30 AND pdts.`Cost Price Per Unit (USD)` > 100",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:30:01.265Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show product name and total inventory cost (stock × cost per unit).",
+      "sql": "SELECT p.`Product Name`, p.`Hand-In-Stock` * pd.`Cost Price Per Unit (USD)` AS total_inventory_cost FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "explanation": "1. The query starts by selecting the columns we want to display: `Product Name` from the `products` table and a calculated column `total_inventory_cost`.\n2. To calculate `total_inventory_cost`, we multiply the `Hand-In-Stock` from the `products` table by the `Cost Price Per Unit (USD)` from the `pdts` table.\n3. We join the `products` table (`p`) with the `pdts` table (`pd`) on the `Product ID` column, which is common to both tables. This allows us to access columns from both tables in the same query.\n4. The results will show the product name and the total inventory cost for each product, calculated based on the current stock and cost per unit.\n5. The `AS` keyword is used to give an alias to the calculated column, making it easier to understand the output.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:30:38.359Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT p.`Product Name`, p.`Hand-In-Stock` * pd.`Cost Price Per Unit (USD)` AS total_inventory_cost FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:30:38.374Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "List products where total cost price exceeds 60000.",
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 60000",
+      "explanation": "1. The query starts by selecting all columns (`*`) from the `products` table.\n2. It then joins the `pdts` table on the `Product ID` column, which is common to both tables. This allows us to access columns from both tables in the query.\n3. The `WHERE` clause filters the results to include only rows where the `Cost Price Total (USD)` in the `pdts` table is greater than 60000. This means that only products with a total cost price exceeding 60000 will be included in the results.\n4. The final result set will contain all columns from the `products` table for the products that meet the specified condition. \n\nNote: The query uses the `>` operator to select products where the total cost price exceeds 60000, as per the comparison operator rules. This ensures that products with a total cost price of exactly 60000 are excluded from the results.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:30:57.034Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 60000",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:30:57.058Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Show products sorted by total cost price.",
+      "sql": "SELECT products.*, pdts.`Cost Price Total (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Total (USD)` ASC",
+      "explanation": "1. The query starts by selecting all columns from the `products` table and the `Cost Price Total (USD)` column from the `pdts` table. \n2. It then joins the `products` table with the `pdts` table on the `Product ID` column, which is common to both tables.\n3. The results are sorted in ascending order by the `Cost Price Total (USD)` column, which means products with the lowest total cost price will be shown first.\n4. The `ASC` keyword is used to specify ascending order, but it is optional since ascending order is the default.\n5. The query returns all products, along with their total cost price, sorted from lowest to highest total cost price.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:31:30.005Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.*, pdts.`Cost Price Total (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Total (USD)` ASC",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:31:30.034Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Show products sorted by total cost price.",
+      "sql": "SELECT products.*, pdts.`Cost Price Total (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Total (USD)` ASC",
+      "explanation": "1. The query starts by selecting all columns from the `products` table and the `Cost Price Total (USD)` column from the `pdts` table. \n2. It then joins the `products` table with the `pdts` table on the `Product ID` column, which is common to both tables.\n3. The results are sorted in ascending order by the `Cost Price Total (USD)` column, which means the products with the lowest total cost price will appear first.\n4. The `ASC` keyword is used to specify ascending order, but it is optional since ascending order is the default.\n5. The query returns all columns from the `products` table and the `Cost Price Total (USD)` column from the `pdts` table, sorted by the total cost price.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:33:07.720Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.*, pdts.`Cost Price Total (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Total (USD)` ASC",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:33:07.755Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Show only products sorted by total cost price.",
+      "sql": "SELECT products.*, pdts.`Cost Price Total (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Total (USD)`",
+      "explanation": "1. The query starts by selecting all columns from the `products` table and the `Cost Price Total (USD)` column from the `pdts` table. \n2. It then joins the `products` table with the `pdts` table on the `Product ID` column, which is common to both tables.\n3. The results are sorted in ascending order by the `Cost Price Total (USD)` column using the `ORDER BY` clause.\n4. This means that products with the lowest total cost price will appear first in the results, and products with the highest total cost price will appear last.\n5. The query returns all columns from the `products` table, along with the `Cost Price Total (USD)` column from the `pdts` table, sorted by the total cost price.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:33:25.043Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.*, pdts.`Cost Price Total (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Total (USD)`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:33:25.071Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Show all products sorted by total cost price.",
+      "sql": "SELECT products.*, pdts.`Cost Price Total (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Total (USD)` ASC",
+      "explanation": "1. The query starts by selecting all columns (`*`) from the `products` table and the `Cost Price Total (USD)` column from the `pdts` table. \n2. It then joins the `products` table with the `pdts` table on the `Product ID` column, which is common to both tables. \n3. The results are sorted in ascending order (`ASC`) by the `Cost Price Total (USD)` column, which represents the total cost price of each product. \n4. The output will include all columns from the `products` table and the `Cost Price Total (USD)` column from the `pdts` table, sorted by the total cost price in ascending order. \n\nNote: If you want to sort the products by total cost price in descending order (most expensive first), you can replace `ASC` with `DESC`.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:33:40.701Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.*, pdts.`Cost Price Total (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Total (USD)` ASC",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:33:40.718Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show product with highest number of units sold.",
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` DESC LIMIT 1",
+      "explanation": "This query aims to find the product with the highest number of units sold. Here's a step-by-step breakdown:\n\n1. `SELECT *`: This selects all columns from the `products` table, which will be displayed in the output.\n2. `FROM products`: This specifies the table to query, which is the `products` table.\n3. `ORDER BY `Number of Units Sold` DESC`: This sorts the products in descending order based on the `Number of Units Sold` column. The product with the highest number of units sold will be at the top.\n4. `LIMIT 1`: This limits the output to only the top row, which corresponds to the product with the highest number of units sold.\n\nBy executing this query, we will get the product with the highest number of units sold, along with all its associated details.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:34:47.960Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` DESC LIMIT 1",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:34:48.331Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show products where closing stock does not match expected stock.",
+      "sql": "SELECT p.`Product ID`, p.`Product Name`, p.`Opening Stock`, p.`Purchase/Stock in`, p.`Number of Units Sold`, p.`Hand-In-Stock` FROM products p WHERE p.`Hand-In-Stock` != (p.`Opening Stock` + p.`Purchase/Stock in` - p.`Number of Units Sold`)",
+      "explanation": "To find products where the closing stock does not match the expected stock, we need to calculate the expected closing stock by adding the opening stock and the stock purchased, then subtracting the number of units sold. We then compare this calculated value with the actual hand-in-stock. If they do not match, it means there is a discrepancy in the stock.\n\n1. We select all relevant columns from the `products` table, including `Product ID`, `Product Name`, `Opening Stock`, `Purchase/Stock in`, `Number of Units Sold`, and `Hand-In-Stock`.\n2. We use a WHERE clause to filter the results to only include products where the `Hand-In-Stock` does not equal the calculated expected closing stock.\n3. The expected closing stock is calculated as `Opening Stock` + `Purchase/Stock in` - `Number of Units Sold`. This represents the total stock that should be available after all purchases and sales.\n4. By comparing the actual `Hand-In-Stock` with the calculated expected stock, we can identify any discrepancies in the inventory.\n\nThis query will return all products where the actual closing stock does not match the expected closing stock, indicating potential issues with inventory management.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:36:03.494Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT p.`Product ID`, p.`Product Name`, p.`Opening Stock`, p.`Purchase/Stock in`, p.`Number of Units Sold`, p.`Hand-In-Stock` FROM products p WHERE p.`Hand-In-Stock` != (p.`Opening Stock` + p.`Purchase/Stock in` - p.`Number of Units Sold`)",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:36:03.513Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show products where units sold are more than 15 and cost per unit is above 800.",
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE products.`Number of Units Sold` > 15 AND pdts.`Cost Price Per Unit (USD)` > 800",
+      "explanation": "1. The query starts by selecting all columns from the `products` table and the `Cost Price Per Unit (USD)` column from the `pdts` table. This is because we need to access both the `Number of Units Sold` from `products` and the `Cost Price Per Unit (USD)` from `pdts`.\n2. It then joins the `products` table with the `pdts` table on the `Product ID` column, which is common to both tables. This allows us to combine data from both tables based on the product ID.\n3. The `WHERE` clause filters the results to include only rows where the `Number of Units Sold` is more than 15. This is done using the `>` operator, which selects all values greater than 15, excluding 15 itself.\n4. The query also filters the results to include only rows where the `Cost Price Per Unit (USD)` is above 800. This is done using the `>` operator, which selects all values greater than 800, excluding 800 itself.\n5. The final result set includes all columns from `products` and the specified column from `pdts` for the products that meet both conditions.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:41:51.425Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE products.`Number of Units Sold` > 15 AND pdts.`Cost Price Per Unit (USD)` > 800",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:41:51.462Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "\nShow product with highest number of units sold.",
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` DESC LIMIT 1",
+      "explanation": "This SQL query is designed to retrieve the product with the highest number of units sold. Here's a step-by-step breakdown of how it works:\n\n1. `SELECT *`: This selects all columns from the table, which means the query will return all information about the product with the highest number of units sold.\n\n2. `FROM products`: This specifies the table from which to retrieve the data, which in this case is the `products` table.\n\n3. `ORDER BY `Number of Units Sold` DESC`: This sorts the products in descending order based on the number of units sold. The product with the highest number of units sold will be at the top of the sorted list.\n\n4. `LIMIT 1`: This limits the output to only the first row of the sorted list, which corresponds to the product with the highest number of units sold.\n\nBy executing this query, the system will display all columns for the product that has the highest number of units sold, effectively showing the product with the best sales performance.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:42:59.890Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` DESC LIMIT 1",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:42:59.904Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "\nShow product with highest number of units sold.",
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` DESC LIMIT 1",
+      "explanation": "This SQL query is designed to retrieve the product with the highest number of units sold. Here's a step-by-step breakdown:\n\n1. `SELECT *`: This selects all columns from the `products` table, which includes all the details about each product.\n2. `FROM products`: This specifies the table from which to retrieve the data, which in this case is the `products` table.\n3. `ORDER BY `Number of Units Sold` DESC`: This orders the products in descending order based on the number of units sold. The product with the highest number of units sold will be at the top.\n4. `LIMIT 1`: This limits the output to only the top product, which is the one with the highest number of units sold.\n\nBy executing this query, the system will display all columns for the product that has the highest number of units sold.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:44:17.345Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` DESC LIMIT 1",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:44:17.374Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "\nproduct with highest number of units sold.",
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` DESC LIMIT 1",
+      "explanation": "This query retrieves the product with the highest number of units sold. Here's a step-by-step breakdown:\n\n1. `SELECT *`: This selects all columns from the `products` table.\n2. `FROM products`: This specifies the table to query, which is `products`.\n3. `ORDER BY `Number of Units Sold` DESC`: This sorts the results in descending order based on the `Number of Units Sold` column, so the product with the highest number of units sold appears first.\n4. `LIMIT 1`: This limits the output to only the top row, which corresponds to the product with the highest number of units sold.\n\nThe query returns all columns for the product with the highest number of units sold. If there are multiple products tied for the highest number of units sold, this query will only return one of them.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:44:46.160Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` DESC LIMIT 1",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:44:46.188Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Show products where closing stock does not match expected stock.",
+      "sql": "SELECT * FROM products WHERE `Hand-In-Stock` != (`Opening Stock` + `Purchase/Stock in` - `Number of Units Sold`)",
+      "explanation": "This query selects all columns (`*`) from the `products` table where the actual closing stock (`Hand-In-Stock`) does not match the expected closing stock. The expected closing stock is calculated by adding the opening stock (`Opening Stock`) and the stock purchased (`Purchase/Stock in`), then subtracting the number of units sold (`Number of Units Sold`). The `!=` operator is used to find rows where the actual closing stock does not equal the expected closing stock. The results will show all products where there is a discrepancy between the actual and expected closing stock.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:58:03.657Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products WHERE `Hand-In-Stock` != (`Opening Stock` + `Purchase/Stock in` - `Number of Units Sold`)",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:58:03.665Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Find products with abnormal stock growth.",
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE products.`Hand-In-Stock` > products.`Opening Stock` + products.`Purchase/Stock in`",
+      "explanation": "To find products with abnormal stock growth, we need to compare the current stock (`Hand-In-Stock`) with the initial stock (`Opening Stock`) and the additional stock purchased (`Purchase/Stock in`). \n1. We start by selecting all columns from the `products` table and the `Cost Price Per Unit (USD)` from the `pdts` table.\n2. We join the `products` table with the `pdts` table on the `Product ID` column to link each product with its cost price.\n3. We apply a condition in the WHERE clause to filter products where the current stock (`Hand-In-Stock`) is greater than the sum of the initial stock (`Opening Stock`) and the purchased stock (`Purchase/Stock in`). This will give us products that have more stock than expected, indicating abnormal stock growth.\n4. The results will include all product details along with the cost price per unit for products that have experienced abnormal stock growth.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:59:12.850Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE products.`Hand-In-Stock` > products.`Opening Stock` + products.`Purchase/Stock in`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:59:12.872Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show products contributing most to total cost.",
+      "sql": "SELECT products.`Product Name`, pdts.`Cost Price Per Unit (USD)`, products.`Hand-In-Stock`, pdts.`Cost Price Total (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Total (USD)` DESC",
+      "explanation": "1. The query starts by selecting the columns we want to display: `Product Name` from the `products` table, `Cost Price Per Unit (USD)` and `Cost Price Total (USD)` from the `pdts` table, and `Hand-In-Stock` from the `products` table.\n2. We join the `products` table with the `pdts` table on the `Product ID` column, which is common to both tables. This allows us to access columns from both tables in a single query.\n3. The `ORDER BY` clause is used to sort the results in descending order based on the `Cost Price Total (USD)` column. This means that the products with the highest total cost will be displayed first.\n4. The query returns a list of products, along with their cost price per unit, hand-in-stock, and total cost, sorted by the total cost in descending order. This shows which products are contributing the most to the total cost.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:59:29.444Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.`Product Name`, pdts.`Cost Price Per Unit (USD)`, products.`Hand-In-Stock`, pdts.`Cost Price Total (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Total (USD)` DESC",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:59:29.450Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show total stock purchased across all products.",
+      "sql": "SELECT SUM(`Purchase/Stock in`) AS total_stock_purchased FROM products",
+      "explanation": "This query calculates the total stock purchased across all products by summing up the `Purchase/Stock in` column in the `products` table. \n\n1. The `SUM` function is used to calculate the total of the `Purchase/Stock in` column.\n2. The `AS total_stock_purchased` alias is used to provide a meaningful name to the calculated column.\n3. The query returns a single row with a single column, `total_stock_purchased`, which represents the total stock purchased across all products. \n\nNote: This query assumes that the `Purchase/Stock in` column represents the total stock purchased for each product. If this column represents something else, the query may need to be adjusted accordingly.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:59:53.079Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT SUM(`Purchase/Stock in`) AS total_stock_purchased FROM products",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T08:59:53.090Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show product name and total inventory cost (stock × cost per unit).",
+      "sql": "SELECT p.`Product Name`, p.`Hand-In-Stock` * pd.`Cost Price Per Unit (USD)` AS total_inventory_cost FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "explanation": "1. We start by selecting the columns we want to display in the output. In this case, we want to show the `Product Name` and calculate the `total_inventory_cost` by multiplying the `Hand-In-Stock` by the `Cost Price Per Unit (USD)`.\n2. We join the `products` table with the `pdts` table on the `Product ID` column, which is common to both tables. This allows us to access the `Cost Price Per Unit (USD)` from the `pdts` table and the `Hand-In-Stock` and `Product Name` from the `products` table.\n3. The `JOIN` clause combines rows from both tables where the `Product ID` matches, allowing us to perform calculations that involve columns from both tables.\n4. The `AS total_inventory_cost` alias gives a meaningful name to the calculated column, making it easier to understand the output.\n5. The resulting query will display the `Product Name` and the calculated `total_inventory_cost` for each product, providing the total inventory cost based on the current stock and cost per unit.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:00:32.610Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT p.`Product Name`, p.`Hand-In-Stock` * pd.`Cost Price Per Unit (USD)` AS total_inventory_cost FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:00:32.620Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show only product name and total inventory cost (stock × cost per unit).",
+      "sql": "SELECT p.`Product Name`, p.`Hand-In-Stock` * pd.`Cost Price Per Unit (USD)` AS total_inventory_cost FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "explanation": "1. The query starts by selecting the columns we want to display, which are `Product Name` from the `products` table and the calculated `total_inventory_cost`.\n2. The `total_inventory_cost` is calculated by multiplying the `Hand-In-Stock` from the `products` table with the `Cost Price Per Unit (USD)` from the `pdts` table.\n3. We join the `products` table (`p`) with the `pdts` table (`pd`) on the `Product ID` column, which is common to both tables. This allows us to access columns from both tables in the same query.\n4. The results will show each product's name along with its total inventory cost, which is the cost of the units currently in stock.\n5. Note that this query assumes that the `Cost Price Per Unit (USD)` is the relevant cost to use for calculating the total inventory cost. If a different cost measure is intended (e.g., `Cost Price Total (USD)`), the query would need to be adjusted accordingly.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:00:59.993Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT p.`Product Name`, p.`Hand-In-Stock` * pd.`Cost Price Per Unit (USD)` AS total_inventory_cost FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:01:00.006Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Display products with purchase stock greater than opening stock.",
+      "sql": "SELECT * FROM products WHERE `Purchase/Stock in` > `Opening Stock`",
+      "explanation": "This SQL query selects all columns (`*`) from the `products` table where the `Purchase/Stock in` is greater than the `Opening Stock`. The comparison operator used is `>`, which means \"greater than\" and excludes the value of `Opening Stock`. This query will return all products where the purchase stock is more than the opening stock, providing a list of products with increased stock due to purchases. The results will include all columns from the `products` table for the matching products.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:01:38.872Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products WHERE `Purchase/Stock in` > `Opening Stock`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:01:38.885Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Display products with purchase stock greater than opening stock.\n",
+      "sql": "SELECT * FROM products WHERE `Purchase/Stock in` > `Opening Stock`",
+      "explanation": "This SQL query selects all columns (`*`) from the `products` table where the `Purchase/Stock in` is greater than the `Opening Stock`. The comparison operator used is `>`, which means \"greater than\" and excludes the value of `Opening Stock`. This query will return all products where the purchase stock is more than the opening stock, providing a list of products with increased stock due to purchases. The results will include all columns from the `products` table for the matching products.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:04:14.442Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products WHERE `Purchase/Stock in` > `Opening Stock`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:04:14.466Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Display products with purchase stock greater than  hand in stock\n",
+      "sql": "SELECT * FROM products WHERE `Purchase/Stock in` > `Hand-In-Stock`",
+      "explanation": "This SQL query selects all columns (`*`) from the `products` table where the `Purchase/Stock in` is greater than the `Hand-In-Stock`. \n\n1. The query starts by selecting all columns (`SELECT *`) to display all product information.\n2. It targets the `products` table, which contains the required columns (`FROM products`).\n3. The `WHERE` clause filters the results to include only rows where `Purchase/Stock in` is greater than `Hand-In-Stock`, as per the user's request.\n4. The comparison operator `>` is used to ensure that only products with a `Purchase/Stock in` value greater than the `Hand-In-Stock` value are included in the results.\n\nThis query will return a list of products where the purchase stock is greater than the hand-in stock, along with all other relevant product details.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:05:15.315Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products WHERE `Purchase/Stock in` > `Hand-In-Stock`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:05:15.330Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Display products with hand in stock greater than opening stock.",
+      "sql": "SELECT * FROM products WHERE `Hand-In-Stock` > `Opening Stock`",
+      "explanation": "This SQL query selects all columns (`*`) from the `products` table where the `Hand-In-Stock` is greater than the `Opening Stock`. \n\n1. The query starts by selecting all columns (`SELECT *`) to display all product information.\n2. It then specifies the table to query, which is the `products` table (`FROM products`).\n3. The `WHERE` clause filters the results to only include products where the `Hand-In-Stock` is greater than the `Opening Stock`. This is achieved using the comparison operator `>`, which ensures that only products with a higher `Hand-In-Stock` than `Opening Stock` are included in the results.\n\nThe results will include all columns from the `products` table for the products that meet the specified condition, allowing for a comprehensive view of the products with higher `Hand-In-Stock` than their initial `Opening Stock`.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:05:59.977Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products WHERE `Hand-In-Stock` > `Opening Stock`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:05:59.993Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Display products with hand in stock lessthan opening stock.",
+      "sql": "SELECT * FROM products WHERE `Hand-In-Stock` < `Opening Stock`",
+      "explanation": "This SQL query selects all columns (`*`) from the `products` table where the `Hand-In-Stock` is less than the `Opening Stock`. \n\n1. The query starts by selecting all columns (`SELECT *`) to display all product information.\n2. It targets the `products` table, which contains the relevant stock information.\n3. The `WHERE` clause filters the results to include only rows where `Hand-In-Stock` is less than `Opening Stock`, as per the user's request.\n4. The comparison operator used is `<`, which means \"less than\", ensuring that only products with a hand-in-stock value lower than the opening stock value are included in the results.\n\nThe output will display all columns for the products that meet this condition, providing a comprehensive view of the products with hand-in-stock levels below their opening stock levels.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:06:18.382Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products WHERE `Hand-In-Stock` < `Opening Stock`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:06:18.395Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show product name along with cost price per unit",
+      "sql": "SELECT `Product Name`, `Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID`",
+      "explanation": "This query joins the `products` table with the `pdts` table on the `Product ID` column. It then selects the `Product Name` from the `products` table and the `Cost Price Per Unit (USD)` from the `pdts` table. The result is a table that shows the product name along with its cost price per unit for all products. The JOIN operation ensures that only products with matching IDs in both tables are included in the output.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:52:17.145Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT `Product Name`, `Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:52:17.155Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Display product name, units sold, and cost price per unit.",
+      "sql": "SELECT p.`Product Name`, p.`Number of Units Sold`, pd.`Cost Price Per Unit (USD)` FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "explanation": "This SQL query joins the `products` table and the `pdts` table on the `Product ID` column to retrieve the required information. \n1. The `SELECT` statement specifies the columns to be retrieved: `Product Name` from the `products` table, `Number of Units Sold` from the `products` table, and `Cost Price Per Unit (USD)` from the `pdts` table.\n2. The `FROM` clause specifies the `products` table as the primary table.\n3. The `JOIN` clause combines rows from the `pdts` table where the join condition (`p.`Product ID` = pd.`Product ID`) is met.\n4. The results will include the product name, the number of units sold, and the cost price per unit for each product, effectively combining data from both tables based on the product ID.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:54:04.208Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT p.`Product Name`, p.`Number of Units Sold`, pd.`Cost Price Per Unit (USD)` FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:54:04.217Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " List products with total cost price greater than 50000.",
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 50000",
+      "explanation": "1. The query starts by selecting all columns (`*`) from the `products` table.\n2. It then joins the `products` table with the `pdts` table on the `Product ID` column, which is common to both tables. This allows us to access columns from both tables in the same query.\n3. The `WHERE` clause filters the results to include only rows where the `Cost Price Total (USD)` is greater than 50000. This means that only products with a total cost price exceeding 50000 will be included in the output.\n4. The final result set will contain all columns from the `products` table for the products that meet the specified condition, effectively listing products with a total cost price greater than 50000.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:54:24.288Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 50000",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:54:24.297Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " List products with total cost price greater than 50000.",
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 50000",
+      "explanation": "1. The query starts by selecting all columns (`*`) from the `products` table.\n2. It then joins the `pdts` table with the `products` table on the `Product ID` column, which is common to both tables. This allows us to access columns from both tables in the query.\n3. The `WHERE` clause filters the results to include only rows where the `Cost Price Total (USD)` is greater than 50000. This means that only products with a total cost price exceeding 50000 will be included in the output.\n4. The results will include all columns from the `products` table for the products that meet the specified condition, providing a comprehensive view of these products.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:55:56.747Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 50000",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:55:56.764Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": ". Display product name, units sold, and cost price per unit.",
+      "sql": "SELECT p.`Product Name`, p.`Number of Units Sold`, pd.`Cost Price Per Unit (USD)` FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "explanation": "1. The query starts by selecting the columns we want to display: `Product Name`, `Number of Units Sold`, and `Cost Price Per Unit (USD)`.\n2. We use the `products` table (aliased as `p`) for `Product Name` and `Number of Units Sold`, and the `pdts` table (aliased as `pd`) for `Cost Price Per Unit (USD)`.\n3. Since these columns are from two different tables, we need to join them. We join `products` and `pdts` on the `Product ID` column, which is common to both tables.\n4. The result will be a table with the product name, the number of units sold, and the cost price per unit for each product.\n5. The query does not include any filtering or sorting conditions, so it will return all products with their corresponding units sold and cost price per unit.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:56:32.927Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT p.`Product Name`, p.`Number of Units Sold`, pd.`Cost Price Per Unit (USD)` FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:56:32.934Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Display product name, units sold, and cost price per unit.",
+      "sql": "SELECT p.`Product Name`, p.`Number of Units Sold`, pd.`Cost Price Per Unit (USD)` FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "explanation": "This SQL query joins the `products` table and the `pdts` table on the `Product ID` column to retrieve the required information. \n1. The `SELECT` statement specifies the columns to be retrieved: `Product Name`, `Number of Units Sold`, and `Cost Price Per Unit (USD)`.\n2. The `FROM` clause specifies the `products` table as the primary table.\n3. The `JOIN` clause combines rows from the `products` table and the `pdts` table where the `Product ID` is the same in both tables.\n4. The results will include the product name, the number of units sold, and the cost price per unit for each product, effectively combining data from both tables.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:56:52.861Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT p.`Product Name`, p.`Number of Units Sold`, pd.`Cost Price Per Unit (USD)` FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:56:52.869Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Display product name, units sold, and cost price per unit.",
+      "sql": "SELECT p.`Product Name`, p.`Number of Units Sold`, pd.`Cost Price Per Unit (USD)` FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "explanation": "This SQL query joins the `products` table and the `pdts` table on the `Product ID` column to retrieve the required information. \n1. The `SELECT` statement specifies the columns to be retrieved: `Product Name`, `Number of Units Sold`, and `Cost Price Per Unit (USD)`.\n2. The `FROM` clause specifies the `products` table as the primary table.\n3. The `JOIN` clause combines rows from the `products` table and the `pdts` table where the `Product ID` is the same in both tables.\n4. The results will include the product name, the number of units sold, and the cost price per unit for each product, effectively combining data from both tables.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:59:43.846Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT p.`Product Name`, p.`Number of Units Sold`, pd.`Cost Price Per Unit (USD)` FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T09:59:43.859Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show product name along with cost price per unit.",
+      "sql": "SELECT `Product Name`, `Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID`",
+      "explanation": "This query joins the `products` table with the `pdts` table on the `Product ID` column to retrieve the product names along with their corresponding cost prices per unit. \n\n1. The `SELECT` statement specifies that we want to retrieve the `Product Name` column from the `products` table and the `Cost Price Per Unit (USD)` column from the `pdts` table.\n2. The `FROM` clause specifies the `products` table as the primary table for the query.\n3. The `JOIN` clause is used to combine rows from the `pdts` table where the `Product ID` matches the `Product ID` in the `products` table.\n4. The resulting table will contain the product names and their corresponding cost prices per unit.\n\nThe output will display two columns: `Product Name` and `Cost Price Per Unit (USD)`, with each row representing a product and its cost price per unit.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:00:28.336Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT `Product Name`, `Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:00:28.344Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Show products where units sold are more than 15 and cost per unit is above 800.",
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE products.`Number of Units Sold` > 15 AND pdts.`Cost Price Per Unit (USD)` > 800",
+      "explanation": "1. The query starts by selecting all columns from the `products` table and the `Cost Price Per Unit (USD)` column from the `pdts` table. \n2. It then joins the `products` table with the `pdts` table on the `Product ID` column, which is common to both tables.\n3. The `WHERE` clause filters the results to include only rows where the `Number of Units Sold` is more than 15.\n4. Additionally, the `WHERE` clause also filters the results to include only rows where the `Cost Price Per Unit (USD)` is above 800.\n5. The final result set will include all columns from the `products` table and the `Cost Price Per Unit (USD)` column from the `pdts` table, but only for products that meet both conditions.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:00:57.378Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE products.`Number of Units Sold` > 15 AND pdts.`Cost Price Per Unit (USD)` > 800",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:00:57.391Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Display product name, hand-in-stock, and total cost price.",
+      "sql": "SELECT p.`Product Name`, p.`Hand-In-Stock`, pd.`Cost Price Total (USD)` FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "explanation": "This SQL query joins the `products` table and the `pdts` table on the `Product ID` column to retrieve the required information. \n1. `SELECT p.`Product Name`, p.`Hand-In-Stock`, pd.`Cost Price Total (USD)``: This line selects the columns we want to display in the output, which are `Product Name`, `Hand-In-Stock`, and `Cost Price Total (USD)`.\n2. `FROM products p`: This line specifies the first table we want to retrieve data from, which is the `products` table, and assigns it the alias `p`.\n3. `JOIN pdts pd ON p.`Product ID` = pd.`Product ID``: This line joins the `pdts` table with the `products` table on the `Product ID` column. The `pdts` table is assigned the alias `pd`.\n4. The query returns a table with the product name, hand-in-stock, and total cost price for each product. The results will include all products that have a matching `Product ID` in both the `products` and `pdts` tables.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:01:16.465Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT p.`Product Name`, p.`Hand-In-Stock`, pd.`Cost Price Total (USD)` FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:01:16.477Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Find the most expensive product based on cost per unit.",
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Per Unit (USD)` DESC LIMIT 1",
+      "explanation": "1. The query joins the `products` and `pdts` tables based on the `Product ID` column to access both product information and cost price per unit.\n2. It selects all columns from the `products` table and the `Cost Price Per Unit (USD)` column from the `pdts` table to display detailed information about the most expensive product.\n3. The results are ordered in descending order by `Cost Price Per Unit (USD)` to prioritize the most expensive products.\n4. The `LIMIT 1` clause ensures that only the most expensive product is returned, as it limits the output to a single row.\n5. The query returns the product with the highest `Cost Price Per Unit (USD)`, providing the most expensive product based on cost per unit.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:01:45.020Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Per Unit (USD)` DESC LIMIT 1",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:01:45.031Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Find the most expensive product based on cost per unit.",
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Per Unit (USD)` DESC LIMIT 1",
+      "explanation": "1. The query joins the `products` and `pdts` tables based on the `Product ID` column to access both product information and cost price per unit.\n2. It selects all columns from the `products` table and the `Cost Price Per Unit (USD)` column from the `pdts` table to display detailed information about the most expensive product.\n3. The results are ordered in descending order by the `Cost Price Per Unit (USD)` to prioritize the most expensive products.\n4. The `LIMIT 1` clause ensures that only the most expensive product is returned, as it limits the output to a single row.\n5. The query returns the product with the highest cost price per unit, providing insights into the most expensive product in the catalog.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:03:08.512Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Per Unit (USD)` DESC LIMIT 1",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:03:08.521Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Find only the most expensive product based on cost per unit.",
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Per Unit (USD)` DESC LIMIT 1",
+      "explanation": "1. The query joins the `products` and `pdts` tables based on the `Product ID` column to access both product information and cost price per unit.\n2. It selects all columns from the `products` table and the `Cost Price Per Unit (USD)` column from the `pdts` table.\n3. The results are ordered in descending order by the `Cost Price Per Unit (USD)` to prioritize the most expensive products.\n4. The `LIMIT 1` clause ensures that only the most expensive product is returned, as it limits the output to a single row.\n5. The query returns all information about the most expensive product, including its name, stock, sales, and cost price per unit.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:03:24.616Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Per Unit (USD)` DESC LIMIT 1",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:03:24.623Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show products sorted by total cost price.",
+      "sql": "SELECT products.*, pdts.`Cost Price Total (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Total (USD)` ASC",
+      "explanation": "1. The query starts by selecting all columns from the `products` table and the `Cost Price Total (USD)` column from the `pdts` table.\n2. It then joins the `products` table with the `pdts` table on the `Product ID` column, which is common to both tables.\n3. The results are sorted in ascending order by the `Cost Price Total (USD)` column, which means products with the lowest total cost price will appear first.\n4. The `ASC` keyword is used to specify ascending order, but it is optional since ascending is the default sort order.\n5. The query returns all columns from the `products` table, along with the `Cost Price Total (USD)` column from the `pdts` table, sorted by the total cost price.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:03:48.531Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.*, pdts.`Cost Price Total (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` ORDER BY pdts.`Cost Price Total (USD)` ASC",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:03:48.539Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Display products with low stock and high cost price.",
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE products.`Hand-In-Stock` < 30 AND pdts.`Cost Price Per Unit (USD)` > 100",
+      "explanation": "1. The query starts by selecting all columns from the `products` table and the `Cost Price Per Unit (USD)` column from the `pdts` table. This is because we want to display all product information along with the cost price per unit.\n2. It then joins the `products` table with the `pdts` table on the `Product ID` column. This is necessary because the `Hand-In-Stock` information is in the `products` table, while the `Cost Price Per Unit (USD)` information is in the `pdts` table.\n3. The query applies two conditions in the `WHERE` clause:\n   - `products.`Hand-In-Stock` < 30`: This condition filters the products to only include those with a low stock, which is defined as less than 30 units.\n   - `pdts.`Cost Price Per Unit (USD)` > 100`: This condition filters the products to only include those with a high cost price per unit, which is defined as more than $100.\n4. The query returns all columns from the `products` table and the `Cost Price Per Unit (USD)` column from the `pdts` table for the products that meet both conditions. This allows us to see the details of the products with low stock and high cost price.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:04:11.266Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.*, pdts.`Cost Price Per Unit (USD)` FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE products.`Hand-In-Stock` < 30 AND pdts.`Cost Price Per Unit (USD)` > 100",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:04:11.274Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show product name and total inventory cost (stock × cost per unit).",
+      "sql": "SELECT p.`Product Name`, p.`Hand-In-Stock` * pd.`Cost Price Per Unit (USD)` AS total_inventory_cost FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "explanation": "1. We start by selecting the columns we want to display in the output. In this case, we want to show the `Product Name` and calculate the `total_inventory_cost` by multiplying the `Hand-In-Stock` by the `Cost Price Per Unit (USD)`.\n2. We join the `products` table with the `pdts` table on the `Product ID` column, which is common to both tables. This allows us to access the `Cost Price Per Unit (USD)` from the `pdts` table and the `Hand-In-Stock` and `Product Name` from the `products` table.\n3. The `JOIN` clause combines rows from both tables where the join condition (`p.`Product ID` = pd.`Product ID`) is met.\n4. The calculated `total_inventory_cost` is given an alias using the `AS` keyword, which makes it easier to understand the output.\n5. The resulting table will contain two columns: `Product Name` and `total_inventory_cost`, which represents the total cost of inventory for each product.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:05:46.907Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT p.`Product Name`, p.`Hand-In-Stock` * pd.`Cost Price Per Unit (USD)` AS total_inventory_cost FROM products p JOIN pdts pd ON p.`Product ID` = pd.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:05:46.915Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "List products where total cost price exceeds 60000.\n",
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 60000",
+      "explanation": "1. The query starts by selecting all columns (`*`) from the `products` table.\n2. It then joins the `pdts` table on the `Product ID` column, which is common to both tables. This allows us to access columns from both tables in the query.\n3. The `WHERE` clause filters the results to include only rows where the `Cost Price Total (USD)` in the `pdts` table is greater than 60000. This means we are looking for products where the total cost price exceeds 60000.\n4. The results will include all columns from the `products` table for the products that meet the condition specified in the `WHERE` clause.\n5. The query will return a list of products where the total cost price exceeds 60000, along with their corresponding details from the `products` table.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:06:31.454Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 60000",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:06:31.467Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "List products where total cost price exceeds 50000.\n",
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 50000",
+      "explanation": "1. The query starts by selecting all columns (`*`) from the `products` table.\n2. It then joins the `pdts` table with the `products` table on the `Product ID` column, which is common to both tables. This allows us to access columns from both tables in the query.\n3. The `WHERE` clause filters the results to include only rows where the `Cost Price Total (USD)` in the `pdts` table is greater than 50000. This means we are looking for products where the total cost price exceeds 50000.\n4. The final result set will include all columns from the `products` table for the products that meet the condition specified in the `WHERE` clause. \n\nThis query will return a list of products where the total cost price exceeds 50000, along with their corresponding details from the `products` table.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:06:48.713Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 50000",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:06:48.723Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "List products where total cost price exceeds 40000.\n",
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 40000",
+      "explanation": "1. The query starts by selecting all columns (`*`) from the `products` table. This will return all information about the products that meet the condition.\n2. It then joins the `products` table with the `pdts` table on the `Product ID` column. This is necessary because the `Cost Price Total (USD)` column, which is used in the condition, is located in the `pdts` table.\n3. The `WHERE` clause filters the results to only include products where the `Cost Price Total (USD)` is greater than 40000. This means that only products with a total cost price exceeding 40000 will be included in the results.\n4. The query returns all columns from the `products` table for the products that meet the condition, providing a comprehensive overview of these products.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:07:00.666Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 40000",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:07:00.676Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "List products where total cost price exceeds 30000.\n",
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 30000",
+      "explanation": "1. The query starts by selecting all columns (`*`) from the `products` table.\n2. It then joins the `pdts` table with the `products` table on the `Product ID` column, which is common to both tables. This allows us to access columns from both tables in the query.\n3. The `WHERE` clause filters the results to include only rows where the `Cost Price Total (USD)` in the `pdts` table is greater than 30000. This means that only products with a total cost price exceeding 30000 will be included in the results.\n4. The final result set will contain all columns from the `products` table for the products that meet the specified condition. \n\nThis query will return a list of products where the total cost price exceeds 30000, along with their corresponding details from the `products` table.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:07:09.467Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 30000",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:07:09.476Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "List products where total cost price exceeds 20000.\n",
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 20000",
+      "explanation": "1. The query starts by selecting all columns (`*`) from the `products` table. This will return all information about the products that meet the condition.\n2. It then joins the `products` table with the `pdts` table on the `Product ID` column. This is necessary because the `Cost Price Total (USD)` column, which is used in the condition, is located in the `pdts` table.\n3. The `WHERE` clause filters the results to only include products where the `Cost Price Total (USD)` is greater than 20000. This means that only products with a total cost price exceeding 20000 will be included in the results.\n4. The query returns all columns from the `products` table for the products that meet the condition, providing a comprehensive overview of these products.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:07:22.416Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 20000",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:07:22.423Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Calculate total inventory value across all products.",
+      "sql": "SELECT SUM(`Cost Price Total (USD)`) AS total_inventory_value FROM pdts",
+      "explanation": "To calculate the total inventory value across all products, we need to sum up the `Cost Price Total (USD)` for each product. \n1. We use the `SUM` aggregation function to add up all the values in the `Cost Price Total (USD)` column.\n2. The `FROM pdts` clause specifies the table where the `Cost Price Total (USD)` column is located, which is the `pdts` table.\n3. The `AS total_inventory_value` alias provides a meaningful name to the calculated column, making it easier to understand the result.\nThis query will return the total inventory value across all products.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:07:41.668Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT SUM(`Cost Price Total (USD)`) AS total_inventory_value FROM pdts",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:07:41.676Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": " Find total units sold across all products.",
+      "sql": "SELECT SUM(`Number of Units Sold`) AS total_units_sold FROM products",
+      "explanation": "1. The query aims to find the total number of units sold across all products.\n2. It uses the `SUM` aggregation function to add up all the values in the `Number of Units Sold` column.\n3. The `AS total_units_sold` part assigns an alias to the result of the `SUM` function, making it easier to understand the output.\n4. The query only selects from the `products` table, as it contains the `Number of Units Sold` column.\n5. The result will be a single row with one column, `total_units_sold`, which represents the total number of units sold across all products.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:09:09.982Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT SUM(`Number of Units Sold`) AS total_units_sold FROM products",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:09:09.998Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Calculate total inventory value across all products.",
+      "sql": "SELECT SUM(`Cost Price Total (USD)`) AS total_inventory_value FROM pdts",
+      "explanation": "To calculate the total inventory value across all products, we need to sum up the `Cost Price Total (USD)` for each product. \n1. We use the `SUM` aggregation function to add up all the values in the `Cost Price Total (USD)` column.\n2. The `FROM pdts` clause specifies the table where the `Cost Price Total (USD)` column is located, which is the `pdts` table.\n3. The `AS total_inventory_value` alias provides a meaningful name to the calculated column, making it easier to understand the result.\nThis query will return the total inventory value across all products.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:10:43.302Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT SUM(`Cost Price Total (USD)`) AS total_inventory_value FROM pdts",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:10:43.310Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Calculate total inventory value across all products.",
+      "sql": "SELECT SUM(`Cost Price Total (USD)`) AS total_inventory_value FROM pdts",
+      "explanation": "To calculate the total inventory value across all products, we need to sum up the `Cost Price Total (USD)` for each product. \n1. We start by selecting the `SUM` aggregation function to calculate the total.\n2. The column we want to sum is `Cost Price Total (USD)`, which represents the total cost price for each product.\n3. We use the `AS` keyword to provide an alias for the calculated column, naming it `total_inventory_value` for clarity.\n4. The `FROM` clause specifies the table where the data is located, which is the `pdts` table.\n5. The query does not require any filtering or grouping, so we do not use `WHERE` or `GROUP BY` clauses.\n6. When executed, this query will return a single row with one column, `total_inventory_value`, containing the total inventory value across all products.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:11:11.993Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT SUM(`Cost Price Total (USD)`) AS total_inventory_value FROM pdts",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:11:12.003Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Calculate total inventory value across all products.",
+      "sql": "SELECT SUM(`Cost Price Total (USD)`) AS total_inventory_value FROM pdts",
+      "explanation": "To calculate the total inventory value across all products, we need to sum up the total cost price of each product. The `pdts` table contains the `Cost Price Total (USD)` column, which represents the total cost price of each product. \n\n1. We use the `SUM` aggregation function to calculate the total of the `Cost Price Total (USD)` column.\n2. The `AS total_inventory_value` alias is used to provide a meaningful name to the calculated column.\n3. The query returns a single value, which is the total inventory value across all products.\n\nThis query will return the total inventory value, giving us an idea of the overall value of the products in stock.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:11:16.307Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT SUM(`Cost Price Total (USD)`) AS total_inventory_value FROM pdts",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:11:16.314Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Calculate total inventory value for all products.",
+      "sql": "SELECT SUM(`Cost Price Per Unit (USD)` * `Hand-In-Stock`) AS total_inventory_value FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID`",
+      "explanation": "1. To calculate the total inventory value for all products, we need to multiply the cost price per unit of each product by its current hand-in-stock quantity.\n2. We join the `products` table with the `pdts` table on the `Product ID` column to access both the cost price per unit and the hand-in-stock quantity for each product.\n3. We use the `SUM` aggregation function to calculate the total inventory value by multiplying the `Cost Price Per Unit (USD)` from the `pdts` table by the `Hand-In-Stock` from the `products` table for each product, and then summing up these individual product inventory values.\n4. The result is a single value representing the total inventory value for all products, which is given the alias `total_inventory_value` for clarity.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:11:23.613Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT SUM(`Cost Price Per Unit (USD)` * `Hand-In-Stock`) AS total_inventory_value FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID`",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:11:23.620Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Calculate total inventory value all products.",
+      "sql": "SELECT SUM(`Cost Price Total (USD)`) AS total_inventory_value FROM pdts",
+      "explanation": "To calculate the total inventory value of all products, we need to sum up the total cost price of each product. The `pdts` table contains the `Cost Price Total (USD)` column, which represents the total cost price of each product. \n\n1. We use the `SUM` aggregation function to calculate the total of the `Cost Price Total (USD)` column.\n2. The `AS total_inventory_value` alias is used to provide a meaningful name to the calculated column.\n3. The query does not require any filtering or joining with other tables, as we are only interested in the total inventory value of all products.\n4. The result will be a single row with a single column, `total_inventory_value`, which represents the total inventory value of all products.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:11:38.887Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT SUM(`Cost Price Total (USD)`) AS total_inventory_value FROM pdts",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:11:38.895Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show product with highest number of units sold.\n",
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` DESC LIMIT 1",
+      "explanation": "To find the product with the highest number of units sold, we need to sort the products table in descending order based on the `Number of Units Sold` column. The `ORDER BY` clause is used to sort the results in descending order (`DESC`). The `LIMIT 1` clause is then used to return only the top row, which corresponds to the product with the highest number of units sold. This query will return all columns (`*`) for the product with the highest number of units sold.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:12:34.829Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` DESC LIMIT 1",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:12:34.837Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show product with second highest number of units sold.\n",
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` DESC LIMIT 1 OFFSET 1",
+      "explanation": "To find the product with the second highest number of units sold, we first order the products table in descending order based on the `Number of Units Sold` column. This puts the product with the highest number of units sold at the top and the product with the second highest number of units sold in the second row. We then use the LIMIT and OFFSET clauses to skip the first row (the product with the highest number of units sold) and return only the second row (the product with the second highest number of units sold). \n\nNote: If there are multiple products with the same highest or second highest number of units sold, this query will only return one of them. If you want to return all products with the second highest number of units sold, you would need to use a subquery to first find the second highest number of units sold, and then select all products with that number of units sold. \n\nFor example:\n```sql\nSELECT *\nFROM products\nWHERE `Number of Units Sold` = (\n  SELECT DISTINCT `Number of Units Sold`\n  FROM products\n  ORDER BY `Number of Units Sold` DESC\n  LIMIT 1 OFFSET 1\n)\n```",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:13:09.857Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` DESC LIMIT 1 OFFSET 1",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:13:09.866Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show product with third highest number of units sold.\n",
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` DESC LIMIT 1 OFFSET 2",
+      "explanation": "To find the product with the third highest number of units sold, we first order the products table in descending order based on the `Number of Units Sold` column. This puts the products with the most units sold at the top. We then use the LIMIT and OFFSET clauses to skip the first two rows (which are the products with the first and second highest number of units sold) and return only the third row. The OFFSET 2 clause skips the first two rows, and the LIMIT 1 clause returns only one row, which is the product with the third highest number of units sold. \n\nNote: If there are multiple products with the same number of units sold, this query will return one of them. If you want to return all products with the third highest number of units sold, you would need to use a subquery to find the third highest number of units sold, and then select all products with that number of units sold. \n\nFor example:\n```sql\nSELECT *\nFROM products\nWHERE `Number of Units Sold` = (\n  SELECT DISTINCT `Number of Units Sold`\n  FROM products\n  ORDER BY `Number of Units Sold` DESC\n  LIMIT 1 OFFSET 2\n)\n```",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:13:25.555Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` DESC LIMIT 1 OFFSET 2",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:13:25.566Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show product with third highest number of units sold.\n",
+      "sql": "SELECT `Product ID`, `Product Name`, `Number of Units Sold` FROM products ORDER BY `Number of Units Sold` DESC LIMIT 2, 1",
+      "explanation": "To find the product with the third highest number of units sold, we need to sort the products in descending order based on the `Number of Units Sold` column. The LIMIT clause is then used to skip the first two rows (which correspond to the products with the first and second highest number of units sold) and return only the third row. \n\nHere's a step-by-step breakdown:\n1. `SELECT `Product ID`, `Product Name`, `Number of Units Sold``: This selects the columns we want to display in the output.\n2. `FROM products`: This specifies the table from which to retrieve the data.\n3. `ORDER BY `Number of Units Sold` DESC`: This sorts the products in descending order based on the `Number of Units Sold` column, so the products with the most units sold are at the top.\n4. `LIMIT 2, 1`: This skips the first two rows (offset 2) and returns only the third row. The syntax for LIMIT is `LIMIT offset, row_count`, where `offset` is the number of rows to skip and `row_count` is the number of rows to return. \n\nNote: If there are multiple products with the same number of units sold, this query will return one of them. If you want to return all products with the third highest number of units sold, you would need a more complex query involving subqueries or window functions.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:13:34.095Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT `Product ID`, `Product Name`, `Number of Units Sold` FROM products ORDER BY `Number of Units Sold` DESC LIMIT 2, 1",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:13:34.104Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show product with third highest number of units sold.\n",
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` DESC LIMIT 1 OFFSET 2",
+      "explanation": "To show the product with the third highest number of units sold, we need to sort the products in descending order based on the `Number of Units Sold` column. The `ORDER BY` clause is used to achieve this. \n\nThe `LIMIT 1` clause is then used to limit the output to only one row, which would be the third highest if we started counting from the top. However, since `LIMIT` starts counting from the beginning of the sorted list, we use the `OFFSET 2` clause to skip the first two rows (the ones with the highest and second-highest number of units sold), thus returning the third row, which corresponds to the product with the third highest number of units sold.\n\nNote: This query assumes that there are at least three distinct products with different numbers of units sold. If there are duplicate values, this query will still return one product, but it may not be the only one with the third-highest number of units sold. To handle such cases, a more complex query using window functions (like `RANK()` or `DENSE_RANK()`) would be needed.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:13:42.389Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` DESC LIMIT 1 OFFSET 2",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:13:42.400Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show product with third lowest number of units sold.\n",
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` LIMIT 1 OFFSET 2",
+      "explanation": "To find the product with the third lowest number of units sold, we need to sort the products by the `Number of Units Sold` column in ascending order. The `ORDER BY` clause is used to achieve this. \n\nThe `LIMIT 1` clause is then used to limit the output to only one row, which will be the third row after sorting (since the first two rows are skipped by the `OFFSET 2` clause). \n\nThe `OFFSET 2` clause skips the first two rows, effectively giving us the third row. \n\nThis query will return all columns (`*`) for the product with the third lowest number of units sold. \n\nNote: If there are multiple products with the same number of units sold, this query will return one of them. If you want to get all products with the third lowest number of units sold, a subquery or a window function would be needed.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:13:53.348Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` LIMIT 1 OFFSET 2",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:13:53.361Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show product with lowest number of units sold.\n",
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` ASC LIMIT 1",
+      "explanation": "This SQL query is designed to find the product with the lowest number of units sold. Here's how it works:\n1. `SELECT *`: This selects all columns from the table, so the output will include all details about the product.\n2. `FROM products`: This specifies the table to query, which in this case is the `products` table.\n3. `ORDER BY `Number of Units Sold` ASC`: This orders the results in ascending order based on the `Number of Units Sold`. The product with the lowest number of units sold will be at the top.\n4. `LIMIT 1`: This limits the output to only the first row, which, due to the ordering, will be the product with the lowest number of units sold.\n\nBy executing this query, the system will return all details of the product that has the lowest number of units sold.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:15:40.423Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` ASC LIMIT 1",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:15:40.432Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show product with second lowest number of units sold.\n",
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` ASC LIMIT 1 OFFSET 1",
+      "explanation": "1. The query starts by selecting all columns (`*`) from the `products` table.\n2. The `ORDER BY` clause is used to sort the products in ascending order (`ASC`) based on the `Number of Units Sold`.\n3. The `LIMIT 1` clause is used to limit the output to only one row, which will be the product with the second lowest number of units sold after applying the `OFFSET`.\n4. The `OFFSET 1` clause is used to skip the first row (the product with the lowest number of units sold) and return the second row, which corresponds to the product with the second lowest number of units sold.\n5. The result will be a table with all columns from the `products` table, but only for the product with the second lowest number of units sold. \n\nNote: This query assumes that there are at least two distinct values for `Number of Units Sold`. If there's a tie for the lowest or second lowest value, this query will return one of the products with that value. If you want to handle ties differently, you would need a more complex query.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:15:55.355Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products ORDER BY `Number of Units Sold` ASC LIMIT 1 OFFSET 1",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:15:55.364Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Calculate total inventory value across all products.\n",
+      "sql": "SELECT SUM(`Cost Price Total (USD)`) AS total_inventory_value FROM pdts",
+      "explanation": "To calculate the total inventory value across all products, we need to sum up the `Cost Price Total (USD)` for each product. \n1. We start by selecting the `SUM` aggregation function to calculate the total.\n2. The column we want to sum is `Cost Price Total (USD)`, which represents the total cost price of each product.\n3. We use the `AS` keyword to provide a meaningful alias, `total_inventory_value`, to the calculated column.\n4. The `FROM` clause specifies the table where the data is located, which is the `pdts` table.\n5. The query does not require any filtering or grouping, so we do not use `WHERE` or `GROUP BY` clauses.\n6. When executed, this query will return a single row with a single column, `total_inventory_value`, which represents the total inventory value across all products.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:17:01.592Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT SUM(`Cost Price Total (USD)`) AS total_inventory_value FROM pdts",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:17:01.600Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Calculate total inventory value across all products.",
+      "sql": "SELECT SUM(`Cost Price Total (USD)`) AS total_inventory_value FROM pdts",
+      "explanation": "To calculate the total inventory value across all products, we need to sum up the total cost price of each product. The `pdts` table contains the `Cost Price Total (USD)` column, which represents the total cost price of each product. \n\n1. We use the `SUM` aggregation function to calculate the total of the `Cost Price Total (USD)` column.\n2. The `AS total_inventory_value` alias is used to provide a meaningful name to the calculated column.\n3. The query does not require any filtering or joining with other tables, as the required information is available in the `pdts` table.\n4. The result will be a single row with a single column, `total_inventory_value`, which represents the total inventory value across all products.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:17:24.344Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT SUM(`Cost Price Total (USD)`) AS total_inventory_value FROM pdts",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:17:24.357Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "Show total stock purchased across all products.\n",
+      "sql": "SELECT SUM(`Purchase/Stock in`) AS total_stock_purchased FROM products",
+      "explanation": "1. The query aims to calculate the total stock purchased across all products.\n2. We use the `SUM` aggregation function to add up all the values in the `Purchase/Stock in` column.\n3. The `AS total_stock_purchased` alias is used to provide a meaningful name to the calculated column.\n4. The query only selects from the `products` table, as it contains the `Purchase/Stock in` column.\n5. The result will be a single row with a single column, `total_stock_purchased`, which represents the total stock purchased across all products.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:18:27.748Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT SUM(`Purchase/Stock in`) AS total_stock_purchased FROM products",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-06T10:18:27.758Z",
+      "type": "uploaded-execute"
+    }
+  ],
+  "5": [
+    {
+      "question": "all products whose cost price is greater than 20000",
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 20000",
+      "explanation": "1. The query starts by selecting all columns (`*`) from the `products` table.\n2. It then joins the `pdts` table with the `products` table on the `Product ID` column, which is common to both tables. This allows us to access columns from both tables in the query.\n3. The `WHERE` clause filters the results to include only rows where the `Cost Price Total (USD)` is greater than 20000. This ensures that we only get products whose total cost price exceeds 20000.\n4. The final result set includes all columns from the `products` table for the products that meet the specified condition. \n\nNote: The query assumes that the cost price referred to in the question is the total cost price (`Cost Price Total (USD)`) rather than the cost price per unit (`Cost Price Per Unit (USD)`). If the question intended the cost price per unit, the query would need to be modified accordingly.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T15:20:41.769Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 20000",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T15:20:41.786Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "show products",
+      "sql": "SELECT * FROM products",
+      "explanation": "This query selects all columns (`*`) from the `products` table, returning all available information about each product, including `Product ID`, `Product Name`, `Opening Stock`, `Purchase/Stock in`, `Number of Units Sold`, and `Hand-In-Stock`. The results will display all columns for every product in the table.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T15:40:29.046Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T15:40:29.064Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "only products",
+      "sql": "SELECT * FROM products",
+      "explanation": "This query selects all columns (`*`) from the `products` table, returning every product in the database. The result will be a table containing all product information, including `Product ID`, `Product Name`, `Opening Stock`, `Purchase/Stock in`, `Number of Units Sold`, and `Hand-In-Stock`. This query does not filter or sort the products in any way, so all products will be included in the output.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T15:40:38.230Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T15:40:38.239Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "show only products",
+      "sql": "SELECT * FROM products",
+      "explanation": "This query selects all columns (`*`) from the `products` table, effectively retrieving all product information. The result will be a table containing all columns from the `products` table, including `Product ID`, `Product Name`, `Opening Stock`, `Purchase/Stock in`, `Number of Units Sold`, and `Hand-In-Stock`. This query does not filter or sort the data in any way, so all products will be included in the output.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T15:40:54.281Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T15:40:54.295Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "show only products column",
+      "sql": "SELECT * FROM products",
+      "explanation": "This query selects all columns (`*`) from the `products` table. The result will be a table containing all the columns from the `products` table, including `Product ID`, `Product Name`, `Opening Stock`, `Purchase/Stock in`, `Number of Units Sold`, and `Hand-In-Stock`. This query does not filter or sort the data in any way, it simply returns all the data from the `products` table.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T15:41:04.934Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T15:41:04.951Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "show products who",
+      "sql": "SELECT * FROM products",
+      "explanation": "This query selects all columns (`*`) from the `products` table, returning a list of all products with their respective details, including `Product ID`, `Product Name`, `Opening Stock`, `Purchase/Stock in`, `Number of Units Sold`, and `Hand-In-Stock`. \n\nPlease provide a complete question to get a more specific query.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T15:41:56.370Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T15:41:56.390Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "show only products whose cost price is greater than 20000",
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 20000",
+      "explanation": "1. The query starts by selecting all columns (`*`) from the `products` table.\n2. It then joins the `products` table with the `pdts` table on the `Product ID` column, which is common to both tables. This allows us to access columns from both tables in the query.\n3. The `WHERE` clause filters the results to include only rows where the `Cost Price Total (USD)` in the `pdts` table is greater than 20000.\n4. The query returns all columns from the `products` table for the products that meet the condition specified in the `WHERE` clause. \n\nNote: The query assumes that the cost price referred to in the question is the `Cost Price Total (USD)` in the `pdts` table. If the question is referring to a different cost price, the query may need to be adjusted accordingly.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T15:43:03.765Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 20000",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T15:43:03.779Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "show only products whose cost price is less than 20000",
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` < 20000",
+      "explanation": "1. The query starts by selecting all columns (`*`) from the `products` table.\n2. It then joins the `pdts` table with the `products` table on the `Product ID` column, which is common to both tables. This allows us to access columns from both tables in the query.\n3. The `WHERE` clause filters the results to include only rows where the `Cost Price Total (USD)` in the `pdts` table is less than 20000.\n4. The final result set will contain all columns from the `products` table for the products whose total cost price is less than 20000. \n\nNote: If you want to include columns from the `pdts` table in the output, you can modify the `SELECT` statement to include those columns, for example: `SELECT products.*, pdts.`Cost Price Total (USD)``.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T15:44:19.598Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` < 20000",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T15:44:19.613Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "products whose cost price is greater than 75000",
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 75000",
+      "explanation": "1. The query starts by selecting all columns (`*`) from the `products` table.\n2. It then joins the `pdts` table with the `products` table on the `Product ID` column, which is common to both tables. This allows us to access columns from both tables in the query.\n3. The `WHERE` clause filters the results to include only rows where the `Cost Price Total (USD)` in the `pdts` table is greater than 75000.\n4. The query returns all columns from the `products` table for the products that meet the condition specified in the `WHERE` clause.\n5. The results will include the product details for products whose total cost price is more than 75000.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T16:26:31.652Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 75000",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T16:26:31.678Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "show products whose cost price is greater than 50000",
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 50000",
+      "explanation": "1. We start by selecting all columns (`*`) from the `products` table, as we want to display all product information.\n2. We join the `products` table with the `pdts` table on the `Product ID` column, which is common to both tables. This allows us to access the cost price information from the `pdts` table.\n3. We apply a filter condition using the `WHERE` clause to only include products whose `Cost Price Total (USD)` is greater than 50000. This ensures that we only show products that meet the specified cost price criteria.\n4. The resulting query will return all columns from the `products` table for products whose total cost price exceeds 50000.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T16:26:45.645Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT products.* FROM products JOIN pdts ON products.`Product ID` = pdts.`Product ID` WHERE pdts.`Cost Price Total (USD)` > 50000",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T16:26:45.670Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "show the products",
+      "sql": "SELECT * FROM products",
+      "explanation": "This query selects all columns (`*`) from the `products` table, which will return all the products in the database along with their details such as `Product ID`, `Product Name`, `Opening Stock`, `Purchase/Stock in`, `Number of Units Sold`, and `Hand-In-Stock`. The results will include all rows from the `products` table.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T16:27:12.340Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T16:27:12.361Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "the pdts table",
+      "sql": "SELECT * FROM pdts",
+      "explanation": "This query selects all columns (`*`) from the `pdts` table. The `pdts` table contains information about products, including `Product ID`, `Cost Price Per Unit (USD)`, and `Cost Price Total (USD)`. The query will return all rows from the `pdts` table, displaying all available columns. The output will show the `Product ID`, `Cost Price Per Unit (USD)`, and `Cost Price Total (USD)` for each product in the table.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T16:27:24.994Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM pdts",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-11T16:27:25.016Z",
+      "type": "uploaded-execute"
+    },
+    {
+      "question": "show produxrs\n",
+      "sql": "SELECT * FROM products",
+      "explanation": "The query `SELECT * FROM products` is used to retrieve all columns (`*`) from the `products` table. This query will return all the data available in the `products` table, including `Product ID`, `Product Name`, `Opening Stock`, `Purchase/Stock in`, `Number of Units Sold`, and `Hand-In-Stock`. The results will be displayed in a table format, showing all the selected columns. Since `SELECT *` is used, all columns from the `products` table will be included in the output.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-12T13:51:44.287Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-12T13:51:44.319Z",
+      "type": "uploaded-execute"
+    }
+  ],
+  "6": [],
+  "7": [
+    {
+      "question": "product details of laptop",
+      "sql": "SELECT * FROM products WHERE `Product Name` = 'Laptop'",
+      "explanation": "This SQL query retrieves all columns (`*`) from the `products` table where the `Product Name` is exactly 'Laptop'. \n\nHere's a step-by-step breakdown:\n1. `SELECT *`: This selects all columns from the table.\n2. `FROM products`: This specifies the table to query, which is `products`.\n3. `WHERE `Product Name` = 'Laptop'`: This filters the results to only include rows where the `Product Name` is 'Laptop'.\n\nThe query returns all product details (columns) for the product named 'Laptop', assuming such a product exists in the `products` table. If there are multiple products with the name 'Laptop', this query will return all of them. If no product with the name 'Laptop' exists, the query will return an empty result set.",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-16T09:02:43.281Z",
+      "type": "uploaded"
+    },
+    {
+      "sql": "SELECT * FROM products WHERE `Product Name` = 'Laptop'",
+      "queryType": "SELECT",
+      "allowed": true,
+      "timestamp": "2026-03-16T09:02:43.302Z",
+      "type": "uploaded-execute"
+    }
+  ]
+}

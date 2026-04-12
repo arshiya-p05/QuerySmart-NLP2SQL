@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "username": "vinuthna",
+    "password": "$2b$10$FvAoDnNYWBPAu8LZI8pzD.8UBefUZBiarOX7UQJLTT7i..zRsbuoW",
+    "createdAt": "2026-03-02T13:03:00.386Z"
+  },
+  {
+    "id": 3,
+    "username": "admin",
+    "password": "$2b$10$rTmsr8eWz/8dGqz0xeGm5equqblHHA2941MaRK1Do35aEm1q/cb/2",
+    "role": "admin",
+    "createdAt": "2026-03-03T11:59:25.388Z"
+  },
+  {
+    "id": 4,
+    "username": "arshiya05",
+    "password": "$2b$10$AAWgXYnjfW9JLTIj2XQqle07tsJC8AMKBTp7P7Oh6daWS3VJQc5PK",
+    "role": "user",
+    "createdAt": "2026-03-06T07:52:32.983Z"
+  },
+  {
+    "id": 5,
+    "username": "vinuthna123",
+    "password": "$2b$10$y2.h2EcNjPb1JwVURnvC.eq3UT6YX1Zxclbc9IbkGdaBnIPUQ0t1W",
+    "role": "user",
+    "createdAt": "2026-03-11T15:19:24.457Z"
+  },
+  {
+    "id": 6,
+    "username": "admin123",
+    "password": "$2b$10$OgEGrqoywfbYpPSZ8YIG5ejqSxpGdWbh0o3GLfZEZQ2D0gVmr/aRK",
+    "role": "user",
+    "createdAt": "2026-03-12T14:01:01.463Z"
+  },
+  {
+    "id": 7,
+    "username": "Vinnu",
+    "password": "$2b$10$Ek4/S78pjSgTsweLsF0EtOGlNRiRcpIAzDuYoy6A0aMfUz1LKG4Ru",
+    "role": "user",
+    "createdAt": "2026-03-12T14:09:22.768Z"
+  },
+  {
+    "id": 7,
+    "username": "sumaja",
+    "password": "$2b$10$i/D/OJteK42FRcgrSUvzteFTemUtJ7TNBgSZroK0ESUn1VRZePNKW",
+    "role": "user",
+    "createdAt": "2026-03-16T09:01:44.829Z"
+  }
+]

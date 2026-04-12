@@ -1,0 +1,399 @@
+{
+  "products": {
+    "tableName": "products",
+    "columns": [
+      "Product ID",
+      "Product Name",
+      "Opening \r\nStock",
+      "Purchase/\r\nStock in",
+      "Number of \r\nUnits Sold",
+      "Hand-In-\r\nStock"
+    ],
+    "rows": [
+      {
+        "Product ID": "P101",
+        "Product Name": "Laptop",
+        "Opening \r\nStock": "50",
+        "Purchase/\r\nStock in": "20",
+        "Number of \r\nUnits Sold": "10",
+        "Hand-In-\r\nStock": "60"
+      },
+      {
+        "Product ID": "P102",
+        "Product Name": "Monitor",
+        "Opening \r\nStock": "40",
+        "Purchase/\r\nStock in": "15",
+        "Number of \r\nUnits Sold": "5",
+        "Hand-In-\r\nStock": "50"
+      },
+      {
+        "Product ID": "P103",
+        "Product Name": "Keyboard",
+        "Opening \r\nStock": "60",
+        "Purchase/\r\nStock in": "25",
+        "Number of \r\nUnits Sold": "15",
+        "Hand-In-\r\nStock": "70"
+      },
+      {
+        "Product ID": "P104",
+        "Product Name": "Headphones",
+        "Opening \r\nStock": "30",
+        "Purchase/\r\nStock in": "10",
+        "Number of \r\nUnits Sold": "3",
+        "Hand-In-\r\nStock": "37"
+      },
+      {
+        "Product ID": "P105",
+        "Product Name": "Smartphone",
+        "Opening \r\nStock": "70",
+        "Purchase/\r\nStock in": "30",
+        "Number of \r\nUnits Sold": "20",
+        "Hand-In-\r\nStock": "80"
+      },
+      {
+        "Product ID": "P106",
+        "Product Name": "Tablet",
+        "Opening \r\nStock": "45",
+        "Purchase/\r\nStock in": "18",
+        "Number of \r\nUnits Sold": "8",
+        "Hand-In-\r\nStock": "55"
+      },
+      {
+        "Product ID": "P107",
+        "Product Name": "Router",
+        "Opening \r\nStock": "55",
+        "Purchase/\r\nStock in": "22",
+        "Number of \r\nUnits Sold": "12",
+        "Hand-In-\r\nStock": "65"
+      },
+      {
+        "Product ID": "P108",
+        "Product Name": "External Hard Drive",
+        "Opening \r\nStock": "25",
+        "Purchase/\r\nStock in": "12",
+        "Number of \r\nUnits Sold": "5",
+        "Hand-In-\r\nStock": "32"
+      },
+      {
+        "Product ID": "P109",
+        "Product Name": "Wireless Earbuds",
+        "Opening \r\nStock": "35",
+        "Purchase/\r\nStock in": "15",
+        "Number of \r\nUnits Sold": "7",
+        "Hand-In-\r\nStock": "43"
+      },
+      {
+        "Product ID": "P110",
+        "Product Name": "Webcam",
+        "Opening \r\nStock": "40",
+        "Purchase/\r\nStock in": "20",
+        "Number of \r\nUnits Sold": "10",
+        "Hand-In-\r\nStock": "50"
+      },
+      {
+        "Product ID": "P111",
+        "Product Name": "Desk Chair",
+        "Opening \r\nStock": "20",
+        "Purchase/\r\nStock in": "8",
+        "Number of \r\nUnits Sold": "3",
+        "Hand-In-\r\nStock": "25"
+      },
+      {
+        "Product ID": "P112",
+        "Product Name": "Desk Lamp",
+        "Opening \r\nStock": "30",
+        "Purchase/\r\nStock in": "15",
+        "Number of \r\nUnits Sold": "7",
+        "Hand-In-\r\nStock": "38"
+      },
+      {
+        "Product ID": "P113",
+        "Product Name": "USB Flash Drive",
+        "Opening \r\nStock": "50",
+        "Purchase/\r\nStock in": "25",
+        "Number of \r\nUnits Sold": "12",
+        "Hand-In-\r\nStock": "63"
+      },
+      {
+        "Product ID": "P114",
+        "Product Name": "Ethernet Cable",
+        "Opening \r\nStock": "60",
+        "Purchase/\r\nStock in": "30",
+        "Number of \r\nUnits Sold": "15",
+        "Hand-In-\r\nStock": "75"
+      },
+      {
+        "Product ID": "P115",
+        "Product Name": "Power Strip",
+        "Opening \r\nStock": "40",
+        "Purchase/\r\nStock in": "20",
+        "Number of \r\nUnits Sold": "8",
+        "Hand-In-\r\nStock": "52"
+      },
+      {
+        "Product ID": "P116",
+        "Product Name": "Wireless Mouse",
+        "Opening \r\nStock": "35",
+        "Purchase/\r\nStock in": "15",
+        "Number of \r\nUnits Sold": "5",
+        "Hand-In-\r\nStock": "45"
+      },
+      {
+        "Product ID": "P117",
+        "Product Name": "Gaming Keyboard",
+        "Opening \r\nStock": "25",
+        "Purchase/\r\nStock in": "10",
+        "Number of \r\nUnits Sold": "4",
+        "Hand-In-\r\nStock": "31"
+      },
+      {
+        "Product ID": "P118",
+        "Product Name": "Gaming Mouse",
+        "Opening \r\nStock": "30",
+        "Purchase/\r\nStock in": "12",
+        "Number of \r\nUnits Sold": "6",
+        "Hand-In-\r\nStock": "36"
+      },
+      {
+        "Product ID": "P119",
+        "Product Name": "Gaming Headset",
+        "Opening \r\nStock": "20",
+        "Purchase/\r\nStock in": "8",
+        "Number of \r\nUnits Sold": "3",
+        "Hand-In-\r\nStock": "25"
+      },
+      {
+        "Product ID": "P120",
+        "Product Name": "Gaming Chair",
+        "Opening \r\nStock": "15",
+        "Purchase/\r\nStock in": "6",
+        "Number of \r\nUnits Sold": "2",
+        "Hand-In-\r\nStock": "19"
+      },
+      {
+        "Product ID": "P121",
+        "Product Name": "Gaming Monitor",
+        "Opening \r\nStock": "25",
+        "Purchase/\r\nStock in": "10",
+        "Number of \r\nUnits Sold": "4",
+        "Hand-In-\r\nStock": "29"
+      },
+      {
+        "Product ID": "P122",
+        "Product Name": "Graphics Card",
+        "Opening \r\nStock": "40",
+        "Purchase/\r\nStock in": "18",
+        "Number of \r\nUnits Sold": "9",
+        "Hand-In-\r\nStock": "49"
+      },
+      {
+        "Product ID": "P123",
+        "Product Name": "CPU",
+        "Opening \r\nStock": "30",
+        "Purchase/\r\nStock in": "15",
+        "Number of \r\nUnits Sold": "7",
+        "Hand-In-\r\nStock": "38"
+      },
+      {
+        "Product ID": "P124",
+        "Product Name": "Motherboard",
+        "Opening \r\nStock": "25",
+        "Purchase/\r\nStock in": "12",
+        "Number of \r\nUnits Sold": "5",
+        "Hand-In-\r\nStock": "32"
+      },
+      {
+        "Product ID": "P125",
+        "Product Name": "RAM",
+        "Opening \r\nStock": "50",
+        "Purchase/\r\nStock in": "22",
+        "Number of \r\nUnits Sold": "11",
+        "Hand-In-\r\nStock": "61"
+      },
+      {
+        "Product ID": "P126",
+        "Product Name": "SSD",
+        "Opening \r\nStock": "45",
+        "Purchase/\r\nStock in": "20",
+        "Number of \r\nUnits Sold": "8",
+        "Hand-In-\r\nStock": "57"
+      },
+      {
+        "Product ID": "P127",
+        "Product Name": "HDD",
+        "Opening \r\nStock": "60",
+        "Purchase/\r\nStock in": "25",
+        "Number of \r\nUnits Sold": "12",
+        "Hand-In-\r\nStock": "73"
+      },
+      {
+        "Product ID": "P128",
+        "Product Name": "Power Supply",
+        "Opening \r\nStock": "35",
+        "Purchase/\r\nStock in": "15",
+        "Number of \r\nUnits Sold": "6",
+        "Hand-In-\r\nStock": "44"
+      },
+      {
+        "Product ID": "P129",
+        "Product Name": "PC Case",
+        "Opening \r\nStock": "40",
+        "Purchase/\r\nStock in": "18",
+        "Number of \r\nUnits Sold": "9",
+        "Hand-In-\r\nStock": "49"
+      },
+      {
+        "Product ID": "P130",
+        "Product Name": "CPU Cooler",
+        "Opening \r\nStock": "30",
+        "Purchase/\r\nStock in": "12",
+        "Number of \r\nUnits Sold": "4",
+        "Hand-In-\r\nStock": "34"
+      },
+      {
+        "Product ID": "P131",
+        "Product Name": "Monitor Stand",
+        "Opening \r\nStock": "25",
+        "Purchase/\r\nStock in": "10",
+        "Number of \r\nUnits Sold": "3",
+        "Hand-In-\r\nStock": "28"
+      },
+      {
+        "Product ID": "P132",
+        "Product Name": "Mouse Pad",
+        "Opening \r\nStock": "50",
+        "Purchase/\r\nStock in": "20",
+        "Number of \r\nUnits Sold": "8",
+        "Hand-In-\r\nStock": "58"
+      },
+      {
+        "Product ID": "P133",
+        "Product Name": "Thermal Paste",
+        "Opening \r\nStock": "40",
+        "Purchase/\r\nStock in": "15",
+        "Number of \r\nUnits Sold": "5",
+        "Hand-In-\r\nStock": "50"
+      },
+      {
+        "Product ID": "P134",
+        "Product Name": "Cable Management Kit",
+        "Opening \r\nStock": "30",
+        "Purchase/\r\nStock in": "12",
+        "Number of \r\nUnits Sold": "4",
+        "Hand-In-\r\nStock": "34"
+      },
+      {
+        "Product ID": "P135",
+        "Product Name": "WiFi Adapter",
+        "Opening \r\nStock": "20",
+        "Purchase/\r\nStock in": "8",
+        "Number of \r\nUnits Sold": "3",
+        "Hand-In-\r\nStock": "23"
+      },
+      {
+        "Product ID": "P136",
+        "Product Name": "External DVD Drive",
+        "Opening \r\nStock": "15",
+        "Purchase/\r\nStock in": "6",
+        "Number of \r\nUnits Sold": "2",
+        "Hand-In-\r\nStock": "17"
+      },
+      {
+        "Product ID": "P137",
+        "Product Name": "Printer Cable",
+        "Opening \r\nStock": "25",
+        "Purchase/\r\nStock in": "10",
+        "Number of \r\nUnits Sold": "4",
+        "Hand-In-\r\nStock": "29"
+      },
+      {
+        "Product ID": "P138",
+        "Product Name": "Keyboard Cleaner",
+        "Opening \r\nStock": "40",
+        "Purchase/\r\nStock in": "18",
+        "Number of \r\nUnits Sold": "9",
+        "Hand-In-\r\nStock": "49"
+      },
+      {
+        "Product ID": "P139",
+        "Product Name": "Laptop Cooling Pad",
+        "Opening \r\nStock": "30",
+        "Purchase/\r\nStock in": "15",
+        "Number of \r\nUnits Sold": "6",
+        "Hand-In-\r\nStock": "39"
+      },
+      {
+        "Product ID": "P140",
+        "Product Name": "USB Hub",
+        "Opening \r\nStock": "35",
+        "Purchase/\r\nStock in": "12",
+        "Number of \r\nUnits Sold": "4",
+        "Hand-In-\r\nStock": "31"
+      },
+      {
+        "Product ID": "P141",
+        "Product Name": "Anti-Glare Screen Protector",
+        "Opening \r\nStock": "25",
+        "Purchase/\r\nStock in": "8",
+        "Number of \r\nUnits Sold": "3",
+        "Hand-In-\r\nStock": "28"
+      },
+      {
+        "Product ID": "P142",
+        "Product Name": "USB-C Adapter",
+        "Opening \r\nStock": "20",
+        "Purchase/\r\nStock in": "10",
+        "Number of \r\nUnits Sold": "4",
+        "Hand-In-\r\nStock": "24"
+      },
+      {
+        "Product ID": "P143",
+        "Product Name": "Laptop Sleeve",
+        "Opening \r\nStock": "30",
+        "Purchase/\r\nStock in": "12",
+        "Number of \r\nUnits Sold": "5",
+        "Hand-In-\r\nStock": "37"
+      },
+      {
+        "Product ID": "P144",
+        "Product Name": "Wireless Charger",
+        "Opening \r\nStock": "40",
+        "Purchase/\r\nStock in": "18",
+        "Number of \r\nUnits Sold": "7",
+        "Hand-In-\r\nStock": "51"
+      },
+      {
+        "Product ID": "P145",
+        "Product Name": "USB-C Cable",
+        "Opening \r\nStock": "50",
+        "Purchase/\r\nStock in": "20",
+        "Number of \r\nUnits Sold": "9",
+        "Hand-In-\r\nStock": "61"
+      },
+      {
+        "Product ID": "P146",
+        "Product Name": "Gaming Desk",
+        "Opening \r\nStock": "25",
+        "Purchase/\r\nStock in": "10",
+        "Number of \r\nUnits Sold": "3",
+        "Hand-In-\r\nStock": "28"
+      },
+      {
+        "Product ID": 110,
+        "Product Name": "glass",
+        "Opening \r\nStock": 10,
+        "Purchase/\r\nStock in": 12,
+        "Number of \r\nUnits Sold": 34,
+        "Hand-In-\r\nStock": 23
+      }
+    ],
+    "schema": {
+      "Product ID": "string",
+      "Product Name": "string",
+      "Opening \r\nStock": "number",
+      "Purchase/\r\nStock in": "number",
+      "Number of \r\nUnits Sold": "number",
+      "Hand-In-\r\nStock": "number"
+    }
+  }
+}
